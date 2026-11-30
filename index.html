@@ -1758,7 +1758,7 @@ sentimentAdj = 1 + (CPI前年比/100) × 0.5   ※体感インフレは公式CPI
 // ════════════════════════════════════════════════
 // CONSTANTS & DATA
 // ════════════════════════════════════════════════
-var CACHE_KEY = 'koya_v278';
+var CACHE_KEY = 'koya_v279';
 var CACHE_TTL = 4 * 60 * 60 * 1000;
 var SOFA = 47000; /* R-10 2026-09-05: 一次ソース2件が収束 — USNH沖縄公表の受給者数47,000（okinawa.tricare.mil/About-Us）と沖縄県基地対策課の最終公表値47,300（2011-06末、以降米側非提供）。旧値80,000は出典不明のため差し替え。詳細は『【KOYA】FTOターゲット層人口インテリジェンスDB 2026-09』を参照 */
 
@@ -2238,7 +2238,8 @@ function applyData(data,isMock){
     S.cpi=_cpiYoYCalc;
     if(_cpiYoYCalc!==null){ S.lastGoodCpi=_cpiYoYCalc; }
   }
-  S.ahe=data.fredVals&&data.fredVals.AHETPI?data.fredVals.AHETPI:32.23;
+  // [2026-11-30] 取得失敗時に固定値32.23を表示しない（null→「取得不可」）。直近成功値はlastgood経由で入る
+  S.ahe=data.fredVals&&data.fredVals.AHETPI?data.fredVals.AHETPI:null;
   S.fredVals=data.fredVals||{};
   // [2026-10-31] FREDのUMCSENTは約1か月遅れ。fred-data.jsonのumich（ミシガン大学公式CSV）が新しければ採用。
   S.umichDate=null;
@@ -2337,7 +2338,7 @@ function updateOverviewCards(){
   document.getElementById('ov-fx').innerHTML=(fx!==null?'¥'+fx.toFixed(2):NA_TXT)+(fx!==null?staleTag():'');
   document.getElementById('ov-ff').innerHTML=(ff!==null?ff.toFixed(2)+'%':NA_TXT)+(ff!==null?staleTag():'');
   document.getElementById('ov-ur').innerHTML=(ur!==null?ur.toFixed(1)+'%':NA_TXT)+(ur!==null?staleTag():'');
-  document.getElementById('ov-ahe').textContent=S.ahe?'$'+S.ahe.toFixed(2):'$32.23';
+  document.getElementById('ov-ahe').innerHTML=S.ahe?'$'+S.ahe.toFixed(2)+staleTag():NA_TXT;
   // WTI原油リアルタイム表示
   var wtiVal=(typeof S.fredVals['DCOILWTICO']==='number')?S.fredVals['DCOILWTICO']:null;
   var wtiEl=document.getElementById('ov-wti');
@@ -2590,7 +2591,9 @@ function renderOverview(){
   score+=geoBase; // geo impact (動的)
   score=Math.min(100,Math.round(score));
   var lbl=score>80?'Strong':score>65?'Good':score>50?'Moderate':'Weak';
-  drawGauge(score,lbl);
+  // [2026-11-30] データも直近成功値もない時は、代替値（153.36等）で計算した温度を出さない
+  if(S.dataState==='none'){ drawGauge(0,'取得不可'); var _gn=document.getElementById('gauge-num'); if(_gn){ _gn.textContent='—'; _gn.style.color='#8899B0'; } }
+  else drawGauge(score,lbl);
   // Area donut
   mkDoughnut('c-area-donut',AREAS.map(function(a){return a.name.split('・')[0];}),AREAS.map(function(a){return a.pct;}),AREAS.map(function(a){return a.color;}));
   // Area cards
@@ -2604,6 +2607,7 @@ function renderOverview(){
   // [2026-11-11 R-11/F29] 市場環境の記述のみ。行動の指示は「今週の経営判断」に一本化
   var _envLbl=sig==='GO'?'<strong style="color:#00D4AA">▶ 市場環境 良好</strong>':sig==='WATCH'?'<strong style="color:#F4C842">◎ 市場環境 注意</strong>':'<strong style="color:#8899B0">▬ 市場環境 弱い</strong>';
   memo=_envLbl+'（市場環境スコア'+(typeof S.koyaScore==='number'?' '+Math.round(S.koyaScore)+'/100':'')+'）— USD/JPY '+fx.toFixed(2)+'・米国失業率'+ur.toFixed(1)+'%。ドル建て購買力と米国景気の状態を示す点数で、価格帯や季節（PCS）は含まない。地政学インパクト+'+geoImpactPct().toFixed(1)+'%。<br><span style="color:var(--muted)">行動の指示は上の「今週の経営判断」を参照。</span>';
+  if(S.dataState==='none') memo='<strong style="color:#8899B0">— 市場環境 取得不可</strong>（データを取得できず、直近の成功値もありません。数値にもとづく分析メモは出しません）';
   document.getElementById('auto-memo').innerHTML=memo;
   renderDecisionCard();
 }
@@ -2683,8 +2687,8 @@ function runSim(){
 
   // CPI補正（全計算に適用）
   var cpiAdj=1+cpi/100;
-  // geo factor: GEO動的計算7.3%→1.073 ≈ 1.075（差0.2%のため近似値使用）
-  var geoFactor=1.075;
+  // [2026-11-30] 地政学係数は画面表示と同じ計算式（geoImpactPct）から毎回求める（旧: 1.075固定で月次のGEO見直しが反映されなかった）
+  var geoFactor=1+geoImpactPct()/100;
   var recLow =Math.round(bt.usLow *fx*0.60*geoFactor*cpiAdj);
   var recHigh=Math.round(bt.usHigh*fx*0.85*geoFactor*cpiAdj*(0.8+seg.prem/100*0.3));
   /* [2026-10-31] 割安率25%以上を保つため上限は米国中央値アンカー×0.75でキャップ（仮説C） */
