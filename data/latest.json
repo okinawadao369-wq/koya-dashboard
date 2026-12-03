@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T15:08:32.819479Z",
+  "updated": "2026-12-03T17:18:37.555727Z",
   "series": {
     "DEXJPUS": [
       {
@@ -351,6 +351,10 @@
     ],
     "DGS10": [
       {
+        "date": "2026-12-01",
+        "value": 5.06
+      },
+      {
         "date": "2026-11-30",
         "value": 4.93
       },
@@ -401,13 +405,17 @@
       {
         "date": "2026-11-10",
         "value": 4.98
-      },
-      {
-        "date": "2026-11-09",
-        "value": 4.88
       }
     ],
     "T10YIE": [
+      {
+        "date": "2026-12-02",
+        "value": 2.16
+      },
+      {
+        "date": "2026-12-01",
+        "value": 2.18
+      },
       {
         "date": "2026-11-30",
         "value": 2.15
@@ -455,14 +463,6 @@
       {
         "date": "2026-11-12",
         "value": 2.24
-      },
-      {
-        "date": "2026-11-10",
-        "value": 2.2
-      },
-      {
-        "date": "2026-11-09",
-        "value": 2.22
       }
     ],
     "UMCSENT": [
@@ -583,6 +583,22 @@
     ],
     "DCOILWTICO": [
       {
+        "date": "2026-12-01",
+        "value": 86.72
+      },
+      {
+        "date": "2026-11-30",
+        "value": 82.77
+      },
+      {
+        "date": "2026-11-27",
+        "value": 83.44
+      },
+      {
+        "date": "2026-11-25",
+        "value": 84.02
+      },
+      {
         "date": "2026-11-24",
         "value": 82.24
       },
@@ -621,25 +637,13 @@
       {
         "date": "2026-11-11",
         "value": 89.62
-      },
-      {
-        "date": "2026-11-10",
-        "value": 89.62
-      },
-      {
-        "date": "2026-11-09",
-        "value": 90.4
-      },
-      {
-        "date": "2026-11-06",
-        "value": 94.37
-      },
-      {
-        "date": "2026-11-05",
-        "value": 94.05
       }
     ],
     "VIX": [
+      {
+        "date": "2026-12-03",
+        "value": 18.48
+      },
       {
         "date": "2026-12-02",
         "value": 19.04
@@ -691,13 +695,13 @@
       {
         "date": "2026-11-20",
         "value": 34.21
-      },
-      {
-        "date": "2026-11-19",
-        "value": 28.03
       }
     ],
     "SP500": [
+      {
+        "date": "2026-12-03",
+        "value": 7410.43
+      },
       {
         "date": "2026-12-02",
         "value": 7410.17
@@ -749,14 +753,26 @@
       {
         "date": "2026-11-20",
         "value": 6955.15
-      },
-      {
-        "date": "2026-11-19",
-        "value": 7184.64
       }
     ]
   },
   "latest": {
+    "DEXJPUS": 160.81,
+    "FEDFUNDS": 3.88,
+    "UNRATE": 4.1,
+    "CPIAUCSL": 337.476,
+    "CPIFABSL": 348.815,
+    "AHETPI": 32.75,
+    "DGS10": 5.06,
+    "T10YIE": 2.16,
+    "UMCSENT": 48.0,
+    "GS2": 4.68,
+    "DCOILWTICO": 85.73,
+    "VIX": 18.48,
+    "SP500": 7410.43,
+    "DEXJPUS_source": "Yahoo Finance RT 2026-12-04 02:18 JST"
+  },
+  "prev_latest": {
     "DEXJPUS": 160.91,
     "FEDFUNDS": 3.88,
     "UNRATE": 4.1,
@@ -772,36 +788,20 @@
     "SP500": 7410.17,
     "DEXJPUS_source": "Yahoo Finance RT 2026-12-03 00:08 JST"
   },
-  "prev_latest": {
-    "DEXJPUS": 160.27,
-    "FEDFUNDS": 3.88,
-    "UNRATE": 4.1,
-    "CPIAUCSL": 337.476,
-    "CPIFABSL": 348.815,
-    "AHETPI": 32.75,
-    "DGS10": 4.94,
-    "T10YIE": 2.15,
-    "UMCSENT": 48.0,
-    "GS2": 4.74,
-    "DCOILWTICO": 86.37,
-    "VIX": 19.81,
-    "SP500": 7401.18,
-    "DEXJPUS_source": "Yahoo Finance RT 2026-12-02 01:03 JST"
-  },
   "deltas": {
-    "DEXJPUS": 0.64,
+    "DEXJPUS": -0.1,
     "FEDFUNDS": null,
     "UNRATE": null,
     "CPIAUCSL": null,
     "CPIFABSL": null,
     "AHETPI": null,
-    "DGS10": -0.01,
-    "T10YIE": null,
+    "DGS10": 0.13,
+    "T10YIE": 0.01,
     "UMCSENT": null,
-    "GS2": -0.06,
-    "DCOILWTICO": 1.46,
-    "VIX": -0.77,
-    "SP500": 8.99
+    "GS2": null,
+    "DCOILWTICO": -2.1,
+    "VIX": -0.56,
+    "SP500": 0.26
   },
   "alerts": {
     "DEXJPUS": "green",
@@ -835,9 +835,9 @@
   },
   "koya_score": 76.9,
   "koya_signal": "GO",
-  "spread_dgs10_gs2": "+0.250%",
-  "vix_note": "VIX=19.04 正常範囲",
-  "sp500_note": "S&P500=7410.17",
+  "spread_dgs10_gs2": "+0.380%",
+  "vix_note": "VIX=18.48 正常範囲",
+  "sp500_note": "S&P500=7410.43",
   "fx_intervention_alert": null,
   "contributions": [],
   "anomaly_flags": [],
@@ -850,12 +850,12 @@
     },
     {
       "level": "green",
-      "indicator": "USD/JPY ¥160.910",
+      "indicator": "USD/JPY ¥160.810",
       "message": "軍属購買力MAX水準。高単価メニュー投入好機。"
     },
     {
       "level": "yellow",
-      "indicator": "VIX恐怖指数 19.04",
+      "indicator": "VIX恐怖指数 18.48",
       "message": "通常範囲内。市場安定・購買行動平常通り。"
     },
     {
@@ -865,7 +865,7 @@
     },
     {
       "level": "yellow",
-      "indicator": "WTI原油 $87.83",
+      "indicator": "WTI原油 $85.73",
       "message": "やや高め。生活費上昇分を価格説明に活用。"
     },
     {
@@ -924,8 +924,8 @@
     "MORTGAGE30US": {
       "label": "30年固定住宅ローン金利(%)",
       "value": 7.21,
-      "date": "2026-11-25",
-      "prev": 7.28,
+      "date": "2026-12-03",
+      "prev": 7.21,
       "source": "FRED",
       "status": "ok"
     },
@@ -939,9 +939,9 @@
     },
     "DCOILBRENTEU": {
       "label": "ブレント原油($/bbl)",
-      "value": 91.8,
-      "date": "2026-11-24",
-      "prev": 91.2,
+      "value": 98.28,
+      "date": "2026-12-01",
+      "prev": 99.13,
       "source": "FRED",
       "status": "ok"
     },
