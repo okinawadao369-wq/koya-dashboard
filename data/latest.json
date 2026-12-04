@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T17:18:37.555727Z",
+  "updated": "2026-12-04T09:40:58.749436Z",
   "series": {
     "DEXJPUS": [
       {
@@ -351,6 +351,10 @@
     ],
     "DGS10": [
       {
+        "date": "2026-12-02",
+        "value": 5.07
+      },
+      {
         "date": "2026-12-01",
         "value": 5.06
       },
@@ -401,13 +405,13 @@
       {
         "date": "2026-11-12",
         "value": 5.1
-      },
-      {
-        "date": "2026-11-10",
-        "value": 4.98
       }
     ],
     "T10YIE": [
+      {
+        "date": "2026-12-03",
+        "value": 2.13
+      },
       {
         "date": "2026-12-02",
         "value": 2.16
@@ -458,10 +462,6 @@
       },
       {
         "date": "2026-11-13",
-        "value": 2.24
-      },
-      {
-        "date": "2026-11-12",
         "value": 2.24
       }
     ],
@@ -641,6 +641,10 @@
     ],
     "VIX": [
       {
+        "date": "2026-12-04",
+        "value": 21.07
+      },
+      {
         "date": "2026-12-03",
         "value": 18.48
       },
@@ -691,13 +695,13 @@
       {
         "date": "2026-11-21",
         "value": 35.89
-      },
-      {
-        "date": "2026-11-20",
-        "value": 34.21
       }
     ],
     "SP500": [
+      {
+        "date": "2026-12-04",
+        "value": 7405.98
+      },
       {
         "date": "2026-12-03",
         "value": 7410.43
@@ -749,14 +753,26 @@
       {
         "date": "2026-11-21",
         "value": 6910.39
-      },
-      {
-        "date": "2026-11-20",
-        "value": 6955.15
       }
     ]
   },
   "latest": {
+    "DEXJPUS": 161.05,
+    "FEDFUNDS": 3.88,
+    "UNRATE": 4.1,
+    "CPIAUCSL": 337.476,
+    "CPIFABSL": 348.815,
+    "AHETPI": 32.75,
+    "DGS10": 5.07,
+    "T10YIE": 2.13,
+    "UMCSENT": 48.0,
+    "GS2": 4.68,
+    "DCOILWTICO": 82.79,
+    "VIX": 21.07,
+    "SP500": 7405.98,
+    "DEXJPUS_source": "Yahoo Finance RT 2026-12-04 18:40 JST"
+  },
+  "prev_latest": {
     "DEXJPUS": 160.81,
     "FEDFUNDS": 3.88,
     "UNRATE": 4.1,
@@ -772,36 +788,20 @@
     "SP500": 7410.43,
     "DEXJPUS_source": "Yahoo Finance RT 2026-12-04 02:18 JST"
   },
-  "prev_latest": {
-    "DEXJPUS": 160.91,
-    "FEDFUNDS": 3.88,
-    "UNRATE": 4.1,
-    "CPIAUCSL": 337.476,
-    "CPIFABSL": 348.815,
-    "AHETPI": 32.75,
-    "DGS10": 4.93,
-    "T10YIE": 2.15,
-    "UMCSENT": 48.0,
-    "GS2": 4.68,
-    "DCOILWTICO": 87.83,
-    "VIX": 19.04,
-    "SP500": 7410.17,
-    "DEXJPUS_source": "Yahoo Finance RT 2026-12-03 00:08 JST"
-  },
   "deltas": {
-    "DEXJPUS": -0.1,
+    "DEXJPUS": 0.24,
     "FEDFUNDS": null,
     "UNRATE": null,
     "CPIAUCSL": null,
     "CPIFABSL": null,
     "AHETPI": null,
-    "DGS10": 0.13,
-    "T10YIE": 0.01,
+    "DGS10": 0.01,
+    "T10YIE": -0.03,
     "UMCSENT": null,
     "GS2": null,
-    "DCOILWTICO": -2.1,
-    "VIX": -0.56,
-    "SP500": 0.26
+    "DCOILWTICO": -2.94,
+    "VIX": 2.59,
+    "SP500": -4.45
   },
   "alerts": {
     "DEXJPUS": "green",
@@ -815,7 +815,7 @@
     "UMCSENT": "yellow",
     "GS2": "green",
     "DCOILWTICO": "green",
-    "VIX": "green",
+    "VIX": "red",
     "SP500": "yellow"
   },
   "scores": {
@@ -830,42 +830,57 @@
     "UMCSENT": 55,
     "GS2": 70,
     "DCOILWTICO": 70,
-    "VIX": 75,
+    "VIX": 42,
     "SP500": 65
   },
-  "koya_score": 76.9,
+  "koya_score": 74.2,
   "koya_signal": "GO",
-  "spread_dgs10_gs2": "+0.380%",
-  "vix_note": "VIX=18.48 正常範囲",
-  "sp500_note": "S&P500=7410.43",
+  "spread_dgs10_gs2": "+0.390%",
+  "vix_note": "VIX=21.07 市場警戒ゾーン突破（>20）",
+  "sp500_note": "S&P500=7405.98",
   "fx_intervention_alert": null,
-  "contributions": [],
-  "anomaly_flags": [],
+  "contributions": [
+    {
+      "indicator": "VIX",
+      "score_before": 75,
+      "score_after": 42,
+      "koya_score_contribution": -2.64,
+      "contribution_pct": 100.0
+    }
+  ],
+  "anomaly_flags": [
+    "VIX: 75→42pt (-33pt) 要確認"
+  ],
   "fallback_indicators": [],
   "decision_triggers": [
     {
       "level": "green",
-      "indicator": "koya総合スコア 77/100 [GO]",
+      "indicator": "koya総合スコア 74/100 [GO]",
       "message": "積極展開フェーズ。高単価・新メニュー投入に最適タイミング。"
     },
     {
+      "level": "yellow",
+      "indicator": "急変異常値フラグ",
+      "message": "VIX: 75→42pt (-33pt) 要確認"
+    },
+    {
       "level": "green",
-      "indicator": "USD/JPY ¥160.810",
+      "indicator": "USD/JPY ¥161.050",
       "message": "軍属購買力MAX水準。高単価メニュー投入好機。"
     },
     {
-      "level": "yellow",
-      "indicator": "VIX恐怖指数 18.48",
-      "message": "通常範囲内。市場安定・購買行動平常通り。"
+      "level": "red",
+      "indicator": "VIX恐怖指数 21.07",
+      "message": "市場警戒ゾーン突破(>20)。本国の節約意識上昇に注意。"
     },
     {
       "level": "yellow",
-      "indicator": "S&P500 7,410",
+      "indicator": "S&P500 7,406",
       "message": "良好水準。本国資産効果継続。"
     },
     {
       "level": "yellow",
-      "indicator": "WTI原油 $85.73",
+      "indicator": "WTI原油 $82.79",
       "message": "やや高め。生活費上昇分を価格説明に活用。"
     },
     {
