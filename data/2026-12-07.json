@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T02:33:30.650615Z",
+  "updated": "2026-12-07T13:23:33.550812Z",
   "series": {
     "DEXJPUS": [
       {
@@ -642,7 +642,7 @@
     "VIX": [
       {
         "date": "2026-12-07",
-        "value": 21.67
+        "value": 22.58
       },
       {
         "date": "2026-12-06",
@@ -757,6 +757,22 @@
     ]
   },
   "latest": {
+    "DEXJPUS": 160.4,
+    "FEDFUNDS": 3.88,
+    "UNRATE": 4.0,
+    "CPIAUCSL": 337.476,
+    "CPIFABSL": 348.815,
+    "AHETPI": 32.86,
+    "DGS10": 5.08,
+    "T10YIE": 2.11,
+    "UMCSENT": 48.0,
+    "GS2": 4.68,
+    "DCOILWTICO": 83.22,
+    "VIX": 22.58,
+    "SP500": 7297.07,
+    "DEXJPUS_source": "Yahoo Finance RT 2026-12-07 22:23 JST"
+  },
+  "prev_latest": {
     "DEXJPUS": 160.88,
     "FEDFUNDS": 3.88,
     "UNRATE": 4.0,
@@ -772,24 +788,8 @@
     "SP500": 7297.07,
     "DEXJPUS_source": "Yahoo Finance RT 2026-12-07 11:33 JST"
   },
-  "prev_latest": {
-    "DEXJPUS": 160.71,
-    "FEDFUNDS": 3.88,
-    "UNRATE": 4.0,
-    "CPIAUCSL": 337.476,
-    "CPIFABSL": 348.815,
-    "AHETPI": 32.86,
-    "DGS10": 5.08,
-    "T10YIE": 2.11,
-    "UMCSENT": 48.0,
-    "GS2": 4.68,
-    "DCOILWTICO": 83.15,
-    "VIX": 21.67,
-    "SP500": 7297.07,
-    "DEXJPUS_source": "Yahoo Finance RT 2026-12-07 05:30 JST"
-  },
   "deltas": {
-    "DEXJPUS": 0.17,
+    "DEXJPUS": -0.48,
     "FEDFUNDS": null,
     "UNRATE": null,
     "CPIAUCSL": null,
@@ -799,8 +799,8 @@
     "T10YIE": null,
     "UMCSENT": null,
     "GS2": null,
-    "DCOILWTICO": 1.0,
-    "VIX": null,
+    "DCOILWTICO": -0.93,
+    "VIX": 0.91,
     "SP500": null
   },
   "alerts": {
@@ -836,7 +836,7 @@
   "koya_score": 74.2,
   "koya_signal": "GO",
   "spread_dgs10_gs2": "+0.400%",
-  "vix_note": "VIX=21.67 市場警戒ゾーン突破（>20）",
+  "vix_note": "VIX=22.58 市場警戒ゾーン突破（>20）",
   "sp500_note": "S&P500=7297.07",
   "fx_intervention_alert": null,
   "contributions": [],
@@ -850,12 +850,12 @@
     },
     {
       "level": "green",
-      "indicator": "USD/JPY ¥160.880",
+      "indicator": "USD/JPY ¥160.400",
       "message": "軍属購買力MAX水準。高単価メニュー投入好機。"
     },
     {
       "level": "red",
-      "indicator": "VIX恐怖指数 21.67",
+      "indicator": "VIX恐怖指数 22.58",
       "message": "市場警戒ゾーン突破(>20)。本国の節約意識上昇に注意。"
     },
     {
@@ -865,7 +865,7 @@
     },
     {
       "level": "yellow",
-      "indicator": "WTI原油 $84.15",
+      "indicator": "WTI原油 $83.22",
       "message": "やや高め。生活費上昇分を価格説明に活用。"
     },
     {
