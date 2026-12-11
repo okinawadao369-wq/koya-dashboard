@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T09:36:33.642333Z",
+  "updated": "2026-12-11T05:53:09.481422Z",
   "series": {
     "DEXJPUS": [
       {
@@ -177,6 +177,10 @@
     ],
     "CPIAUCSL": [
       {
+        "date": "2026-11-01",
+        "value": 337.196
+      },
+      {
         "date": "2026-10-01",
         "value": 337.476
       },
@@ -227,13 +231,13 @@
       {
         "date": "2025-09-01",
         "value": 324.245
-      },
-      {
-        "date": "2025-08-01",
-        "value": 323.291
       }
     ],
     "CPIFABSL": [
+      {
+        "date": "2026-11-01",
+        "value": 350.498
+      },
       {
         "date": "2026-10-01",
         "value": 348.815
@@ -285,10 +289,6 @@
       {
         "date": "2025-09-01",
         "value": 339.145
-      },
-      {
-        "date": "2025-08-01",
-        "value": 338.39
       }
     ],
     "AHETPI": [
@@ -351,6 +351,10 @@
     ],
     "DGS10": [
       {
+        "date": "2026-12-09",
+        "value": 4.92
+      },
+      {
         "date": "2026-12-08",
         "value": 5.01
       },
@@ -401,13 +405,13 @@
       {
         "date": "2026-11-19",
         "value": 5.04
-      },
-      {
-        "date": "2026-11-18",
-        "value": 5.07
       }
     ],
     "T10YIE": [
+      {
+        "date": "2026-12-10",
+        "value": 2.13
+      },
       {
         "date": "2026-12-09",
         "value": 2.11
@@ -459,10 +463,6 @@
       {
         "date": "2026-11-20",
         "value": 2.15
-      },
-      {
-        "date": "2026-11-19",
-        "value": 2.16
       }
     ],
     "UMCSENT": [
@@ -641,6 +641,10 @@
     ],
     "VIX": [
       {
+        "date": "2026-12-11",
+        "value": 26.23
+      },
+      {
         "date": "2026-12-10",
         "value": 21.51
       },
@@ -691,13 +695,13 @@
       {
         "date": "2026-11-28",
         "value": 23.81
-      },
-      {
-        "date": "2026-11-27",
-        "value": 23.81
       }
     ],
     "SP500": [
+      {
+        "date": "2026-12-11",
+        "value": 7046.57
+      },
       {
         "date": "2026-12-10",
         "value": 7258.07
@@ -749,14 +753,26 @@
       {
         "date": "2026-11-28",
         "value": 7297.49
-      },
-      {
-        "date": "2026-11-27",
-        "value": 7297.49
       }
     ]
   },
   "latest": {
+    "DEXJPUS": 161.56,
+    "FEDFUNDS": 3.88,
+    "UNRATE": 4.0,
+    "CPIAUCSL": 337.196,
+    "CPIFABSL": 350.498,
+    "AHETPI": 32.86,
+    "DGS10": 4.92,
+    "T10YIE": 2.13,
+    "UMCSENT": 48.0,
+    "GS2": 4.68,
+    "DCOILWTICO": 79.43,
+    "VIX": 26.23,
+    "SP500": 7046.57,
+    "DEXJPUS_source": "Yahoo Finance RT 2026-12-11 14:52 JST"
+  },
+  "prev_latest": {
     "DEXJPUS": 161.09,
     "FEDFUNDS": 3.88,
     "UNRATE": 4.0,
@@ -772,36 +788,20 @@
     "SP500": 7258.07,
     "DEXJPUS_source": "Yahoo Finance RT 2026-12-10 18:36 JST"
   },
-  "prev_latest": {
-    "DEXJPUS": 161.1,
-    "FEDFUNDS": 3.88,
-    "UNRATE": 4.0,
-    "CPIAUCSL": 337.476,
-    "CPIFABSL": 348.815,
-    "AHETPI": 32.86,
-    "DGS10": 5.01,
-    "T10YIE": 2.13,
-    "UMCSENT": 48.0,
-    "GS2": 4.68,
-    "DCOILWTICO": 82.06,
-    "VIX": 22.14,
-    "SP500": 7245.72,
-    "DEXJPUS_source": "Yahoo Finance RT 2026-12-10 05:56 JST"
-  },
   "deltas": {
-    "DEXJPUS": -0.01,
+    "DEXJPUS": 0.47,
     "FEDFUNDS": null,
     "UNRATE": null,
-    "CPIAUCSL": null,
-    "CPIFABSL": null,
+    "CPIAUCSL": -0.28,
+    "CPIFABSL": 1.683,
     "AHETPI": null,
-    "DGS10": null,
-    "T10YIE": -0.02,
+    "DGS10": -0.09,
+    "T10YIE": 0.02,
     "UMCSENT": null,
     "GS2": null,
-    "DCOILWTICO": -0.03,
-    "VIX": -0.63,
-    "SP500": 12.35
+    "DCOILWTICO": -2.6,
+    "VIX": 4.72,
+    "SP500": -211.5
   },
   "alerts": {
     "DEXJPUS": "green",
@@ -829,44 +829,67 @@
     "T10YIE": 92,
     "UMCSENT": 55,
     "GS2": 70,
-    "DCOILWTICO": 70,
-    "VIX": 42,
+    "DCOILWTICO": 85,
+    "VIX": 25,
     "SP500": 65
   },
-  "koya_score": 74.2,
+  "koya_score": 74.8,
   "koya_signal": "GO",
-  "spread_dgs10_gs2": "+0.330%",
-  "vix_note": "VIX=21.51 市場警戒ゾーン突破（>20）",
-  "sp500_note": "S&P500=7258.07",
+  "spread_dgs10_gs2": "+0.240%",
+  "vix_note": "VIX=26.23 市場警戒ゾーン突破（>20）",
+  "sp500_note": "S&P500=7046.57",
   "fx_intervention_alert": null,
-  "contributions": [],
-  "anomaly_flags": [],
+  "contributions": [
+    {
+      "indicator": "DCOILWTICO",
+      "score_before": 70,
+      "score_after": 85,
+      "koya_score_contribution": 1.95,
+      "contribution_pct": 58.9
+    },
+    {
+      "indicator": "VIX",
+      "score_before": 42,
+      "score_after": 25,
+      "koya_score_contribution": -1.36,
+      "contribution_pct": 41.1
+    }
+  ],
+  "anomaly_flags": [
+    "DCOILWTICO: 70→85pt (+15pt) 要確認",
+    "VIX: 42→25pt (-17pt) 要確認"
+  ],
   "fallback_indicators": [],
   "decision_triggers": [
     {
       "level": "green",
-      "indicator": "koya総合スコア 74/100 [GO]",
+      "indicator": "koya総合スコア 75/100 [GO]",
       "message": "積極展開フェーズ。高単価・新メニュー投入に最適タイミング。"
     },
     {
+      "level": "yellow",
+      "indicator": "急変異常値フラグ",
+      "message": "DCOILWTICO: 70→85pt (+15pt) 要確認; VIX: 42→25pt (-17pt) 要確認"
+    },
+    {
       "level": "green",
-      "indicator": "USD/JPY ¥161.090",
+      "indicator": "USD/JPY ¥161.560",
       "message": "軍属購買力MAX水準。高単価メニュー投入好機。"
     },
     {
       "level": "red",
-      "indicator": "VIX恐怖指数 21.51",
+      "indicator": "VIX恐怖指数 26.23",
       "message": "市場警戒ゾーン突破(>20)。本国の節約意識上昇に注意。"
     },
     {
-      "level": "yellow",
-      "indicator": "S&P500 7,258",
-      "message": "良好水準。本国資産効果継続。"
+      "level": "red",
+      "indicator": "S&P500 7,047",
+      "message": "大幅下落(-212pt)。本国家族の資産効果消滅。消費慎重化リスク。"
     },
     {
-      "level": "yellow",
-      "indicator": "WTI原油 $82.03",
-      "message": "やや高め。生活費上昇分を価格説明に活用。"
+      "level": "green",
+      "indicator": "WTI原油 $79.43",
+      "message": "安定。可処分所得への圧力なし。"
     },
     {
       "level": "yellow",
@@ -923,8 +946,8 @@
     },
     "MORTGAGE30US": {
       "label": "30年固定住宅ローン金利(%)",
-      "value": 7.21,
-      "date": "2026-12-03",
+      "value": 7.23,
+      "date": "2026-12-10",
       "prev": 7.21,
       "source": "FRED",
       "status": "ok"
@@ -947,11 +970,12 @@
     },
     "CPILFESL": {
       "label": "コアCPI(指数)",
-      "value": 339.9,
-      "date": "2026-10-01",
-      "prev": 338.896,
+      "value": 340.732,
+      "date": "2026-11-01",
+      "prev": 339.9,
       "source": "FRED",
-      "status": "ok"
+      "status": "ok",
+      "yoy": 2.93
     },
     "PCEPILFE": {
       "label": "コアPCE(指数)",
