@@ -449,7 +449,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
       <div class="card">
         <div class="c-lbl">FF金利 (FEDFUNDS)</div>
         <div class="c-val gold" id="ov-ff">—</div>
-        <div class="c-sub">Federal Funds Rate</div>
+        <div class="c-sub" id="ov-ff-sub">実効FF金利(月平均)</div>
       </div>
       <div class="card">
         <div class="c-lbl">米国失業率 (UNRATE)</div>
@@ -548,6 +548,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 
   <!-- ── TAB 2: 価格心理シミュレーター ── -->
   <div id="tab-sim" class="tab-panel">
+    <div class="fxna-note" style="display:none;margin:0 0 .8rem;padding:.55rem .8rem;border:1px solid #FF4D6A;border-radius:8px;color:#FF4D6A;font-size:.78rem">⚠ 為替未取得：このタブの円換算は参考レート¥153.36で試算しています（判断に使わない）</div>
     <div class="sec-title">価格心理シミュレーター</div>
     <div class="sec-sub">業種・ターゲット層・商圏エリアを選択し、FREDライブデータで米国単価アンカーと推奨価格帯をリアルタイム計算</div>
 
@@ -819,6 +820,20 @@ GBPI = プレゼンス安心指数 × 0.6 + (100 − 緩和後ストレス) × 0
         <tbody id="biz-tbody"></tbody>
       </table></div>
     </div>
+    <!-- [2026-12-16] 米国 全米中央値 × FTO・沖縄価格（表示専用。BTYPEアンカーは変更しない） -->
+    <div class="box" id="usmed-box">
+      <div class="box-title">米国 全米中央値（2026-12調査）× FTO・沖縄価格 × 1時間換算 <span class="badge">14項目</span> <span class="verif-badge verif-est">調査B/C・表示専用</span></div>
+      <div class="src-note" id="usmed-head">—</div>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>項目</th><th>米国 中央値</th><th>範囲・州差</th><th>円換算（為替×CPI心理補正）</th><th>FTO・沖縄 価格</th><th>米国比割安率と位置</th><th>根拠</th></tr></thead>
+        <tbody id="usmed-tbody"></tbody>
+      </table></div>
+      <div class="margin-note" id="usmed-hour" style="margin-top:8px"></div>
+      <div class="margin-note" style="margin-top:6px">位置の見方：割安率25〜55%＝心理的価格帯の「帯内」（米国の感覚で安心して買える）、25%未満＝割高リスク、55%超＝値上げ余地（安すぎると品質を疑われる可能性）。円換算＝米国中央値×(1＋米CPI÷2)×USD/JPY（羅針盤・業種表と同じ式）。州差の目安：CA・NY・ハワイ等の高コスト州は全米中央値の約+30%、南部・中西部の低コスト州は約−10〜−30%。</div>
+      <div class="margin-note" style="margin-top:6px;border-left:3px solid #F4C842;padding-left:8px">アンカー見直し提案（未適用・管理者の判断待ち）：カジュアルランチ US$12〜20→$11〜17（中央値$13.5と−16%差）／ペット訪問 $20〜35→$18〜30（Rover平均$21.80と−21%差）／家族・ニューボーン写真 $600〜1,500→$300〜700（基本$150〜200・パッケージ$299〜499が中心）。</div>
+      <div class="src-note" style="margin-top:6px">出典（2026-11〜12に確認）：米4D/2Dスタジオ公開価格（全米サンプルの中央値）／UrbanSitter 2026 Babysitting Rates／Toast（コーヒー価格）／Tidy・Angi（ハウスクリーニング）／Rover（ペット訪問）／MDsave（鍼灸）／Thumbtack（写真）／ドゥーラ各社公開料金。沖縄側はBTYPEの沖縄相場（okLow〜okHigh）とFTO料金。</div>
+    </div>
+
   </div>
 
   <!-- ── TAB 5: 軍人マーケット ── -->
@@ -929,6 +944,7 @@ GBPI = プレゼンス安心指数 × 0.6 + (100 − 緩和後ストレス) × 0
 
 
   <div id="tab-housing" class="tab-panel">
+    <div class="fxna-note" style="display:none;margin:0 0 .8rem;padding:.55rem .8rem;border:1px solid #FF4D6A;border-radius:8px;color:#FF4D6A;font-size:.78rem">⚠ 為替未取得：このタブの円換算は参考レート¥153.36で試算しています（判断に使わない）</div>
     <div class="sec-title">米軍住宅心理モジュール</div>
     <div class="sec-sub">OHA/BAH予算 × 沖縄物件 × 住宅満足度 → 外部消費余力スコア</div>
 
@@ -1129,7 +1145,7 @@ GBPI = プレゼンス安心指数 × 0.6 + (100 − 緩和後ストレス) × 0
     <!-- KPI Cards Row 2: 家計ストレス -->
     <div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(155px,1fr));margin-bottom:1.2rem">
       <div class="card"><div class="c-lbl">クレカ延滞率</div><div class="c-val red" id="ur-delinquency">約7%</div><div class="c-sub">カード90日以上延滞への移行率 / NY Fed Q2 2026（推計・要再確認）</div></div>
-      <div class="card"><div class="c-lbl">家計総債務</div><div class="c-val" id="ur-debt">$18.8兆</div><div class="c-sub">Q2 2026 NY Fed</div></div>
+      <div class="card"><div class="c-lbl">家計総債務</div><div class="c-val" id="ur-debt">$19.1兆</div><div class="c-sub">Q3 2026 NY Fed（前期比+$3,340億・カード残高の4.96%が延滞）</div></div>
       <div class="card"><div class="c-lbl">住宅費負担世帯</div><div class="c-val red" id="ur-housing-burden">49%</div><div class="c-sub">収入30%超 / 3年連続最高</div></div>
       <div class="card"><div class="c-lbl">深刻負担世帯</div><div class="c-val red" id="ur-severe-burden">26%</div><div class="c-sub">収入50%超が家賃に</div></div>
       <div class="card"><div class="c-lbl">GDP成長率</div><div class="c-val green" id="ur-gdp">+2.2%</div><div class="c-sub">BEA Q2 2026（自動更新待ち）</div></div>
@@ -1666,6 +1682,7 @@ sentimentAdj = 1 + (CPI前年比/100) × 0.5   ※体感インフレは公式CPI
 <!-- /tab-maternity -->
 
 <div id="tab-compass" class="tab-panel">
+<div class="fxna-note" style="display:none;margin:0 0 .8rem;padding:.55rem .8rem;border:1px solid #FF4D6A;border-radius:8px;color:#FF4D6A;font-size:.78rem">⚠ 為替未取得：このタブの円換算は参考レート¥153.36で試算しています（判断に使わない）</div>
   <div class="sec-title">価格羅針盤</div>
   <div class="sec-sub">米インフレ・米軍地政学（GEO/GBPI）・円安を束ね、「進む（現状維持）／価格調整／早期警戒（撤退検討）」を早めに判断する羅針盤</div>
 
@@ -1758,7 +1775,7 @@ sentimentAdj = 1 + (CPI前年比/100) × 0.5   ※体感インフレは公式CPI
 // ════════════════════════════════════════════════
 // CONSTANTS & DATA
 // ════════════════════════════════════════════════
-var CACHE_KEY = 'koya_v306';
+var CACHE_KEY = 'koya_v307';
 var CACHE_TTL = 4 * 60 * 60 * 1000;
 var SOFA = 47000; /* R-10 2026-09-05: 一次ソース2件が収束 — USNH沖縄公表の受給者数47,000（okinawa.tricare.mil/About-Us）と沖縄県基地対策課の最終公表値47,300（2011-06末、以降米側非提供）。旧値80,000は出典不明のため差し替え。詳細は『【KOYA】FTOターゲット層人口インテリジェンスDB 2026-09』を参照 */
 
@@ -2136,6 +2153,7 @@ function applyFailure(){
     applyData(m,true);
     S.fx=null; S.ff=null; S.ur=null; S.cpi=null; S.signal=null;
     updateSig(); updateOverviewCards();
+    try{ document.querySelectorAll('.fxna-note').forEach(function(e){e.style.display='block';}); }catch(e){}
   }
   renderOverview();
   try{ if(RD.fred) renderFred(); if(RD.biz) renderBiz(); if(RD.sim) runSim(); if(typeof renderUSReality==='function'&&RD.usReality) renderUSReality(); if(typeof renderFtoLadder==='function') renderFtoLadder(); }catch(e){}
@@ -2338,6 +2356,11 @@ function updateOverviewCards(){
   if(fx===undefined) fx=null; if(ff===undefined) ff=null; if(ur===undefined) ur=null;
   document.getElementById('ov-fx').innerHTML=(fx!==null?'¥'+fx.toFixed(2):NA_TXT)+(fx!==null?staleTag():'');
   document.getElementById('ov-ff').innerHTML=(ff!==null?ff.toFixed(2)+'%':NA_TXT)+(ff!==null?staleTag():'');
+  // [2026-12-16] 政策金利の誘導目標レンジ（FRED DFEDTARL/DFEDTARU）。未取得時は確認済みの12/9 FOMC決定を日付付きで表示
+  try{ var _fs=document.getElementById('ov-ff-sub'); if(_fs){ var _u=(_dataJsonCache&&_dataJsonCache.us_reality)||{};
+    if(_u.DFEDTARU&&_u.DFEDTARL&&typeof _u.DFEDTARU.value==='number'){ _fs.textContent='実効(月平均)／誘導目標 '+_u.DFEDTARL.value.toFixed(2)+'〜'+_u.DFEDTARU.value.toFixed(2)+'%（'+_u.DFEDTARU.date+'）'; }
+    else if(S.dataState!=='none'){ _fs.textContent='実効(月平均)／誘導目標 4.00〜4.25%（12/9 FOMC・12/10〜）'; }
+    else { _fs.textContent='実効FF金利(月平均)'; } } }catch(e){}
   document.getElementById('ov-ur').innerHTML=(ur!==null?ur.toFixed(1)+'%':NA_TXT)+(ur!==null?staleTag():'');
   document.getElementById('ov-ahe').innerHTML=S.ahe?'$'+S.ahe.toFixed(2)+staleTag():NA_TXT;
   // WTI原油リアルタイム表示
@@ -3043,7 +3066,57 @@ function buildBizFilter(){
   });
 }
 
+// [2026-12-16] 米国 全米中央値パネル（表示専用。BTYPE/ftcDefは変更しない）
+var US_MEDIAN_2026_12=[
+ {n:'エコー 2D（性別判定）',m:85,r:'$75〜135（プレミアム$109〜135）／米国は10〜20分の分単位・見えなくても課金',ok:15000,ol:'FTO ¥15,000（1時間枠）',e:'B'},
+ {n:'エコー 4D（同じスキャン時間で比較）',m:159,r:'米国の45〜60分枠 $129〜220',ok:20000,ol:'FTO ¥20,000（1時間枠）／Ultimate ¥23,000',e:'B'},
+ {n:'エコー 4D（同じ保証で比較＝見えなければ再来）',m:205,r:'$190〜220',ok:20000,ol:'FTO ¥20,000（見えなければ次回割引）',e:'B'},
+ {n:'ベビーシッター 1時間（子1人）',m:26.24,r:'子2人$29.87／3人$32.33。都市別 $18.21（San Antonio）〜$29.63（SF）、前年比+4.9%',ok:3000,ol:'FTO ¥3,000/h（沖縄民間 ¥3,300/h）',e:'B'},
+ {n:'カフェラテ',m:5.46,r:'$4.49〜6.66',okL:450,okH:650,e:'C'},
+ {n:'カジュアルランチ（1人）',m:13.5,r:'$12〜15',okL:900,okH:1500,e:'C'},
+ {n:'ファミリーディナー（4人・チップ別）',m:80,r:'1人$15〜25（4人で約$60〜100）',okL:6000,okH:12000,e:'C'},
+ {n:'ハウスクリーニング（3BR標準）',m:180,r:'$130〜200',okL:35000,okH:50000,e:'B'},
+ {n:'車 フルディテール',m:220,r:'セダン約$220／SUV約$310',okL:15000,okH:30000,e:'C'},
+ {n:'ペット訪問（1回）',m:21.8,r:'$20〜35（Rover平均$21.80）',okL:3000,okH:4400,e:'B'},
+ {n:'女性カット＋カラー',m:175,r:'$100〜250（カットのみ中央値$55〜69）',okL:4700,okH:10900,e:'C'},
+ {n:'マッサージ 60分',m:100,r:'$75〜120',okL:3200,okH:4300,e:'B'},
+ {n:'鍼灸 1回',m:110,r:'$75〜150（MDsave平均$143）',okL:3000,okH:6600,e:'B'},
+ {n:'ニューボーン写真（パッケージ）',m:400,r:'基本$150〜200／パッケージ$299〜499／スタジオ$600〜700',okL:20000,okH:50000,e:'C'},
+ {n:'産後・夜間ドゥーラ 1時間',m:48,r:'$35〜95/h',ol:'沖縄の英語対応料金は未確認（参考）',e:'C'}
+];
+function renderUsMedian(){
+  var tb=document.getElementById('usmed-tbody'); if(!tb) return;
+  var fx=(typeof S.fx==='number')?S.fx:null, cpi=(typeof S.cpi==='number')?S.cpi:null;
+  var na=(typeof NA_TXT!=='undefined')?NA_TXT:'—（取得不可）';
+  var adj=(cpi!==null)?(1+cpi/200):null;
+  var hd=document.getElementById('usmed-head');
+  if(hd) hd.innerHTML=(fx!==null&&adj!==null)?('現在の計算条件：USD/JPY ¥'+fx.toFixed(2)+'／米CPI '+cpi.toFixed(1)+'%（心理補正×'+adj.toFixed(3)+'）'+(typeof staleTag==='function'?staleTag():'')):('為替またはCPIが未取得のため、円換算と割安率は表示しません。'+na);
+  var COLP={'帯内':'#00D4AA','割高リスク':'#FF4D6A','値上げ余地':'#F4C842'};
+  var html='';
+  US_MEDIAN_2026_12.forEach(function(it){
+    var usJ=(fx!==null&&adj!==null)?it.m*adj*fx:null;
+    var okMid=(typeof it.ok==='number')?it.ok:((typeof it.okL==='number')?(it.okL+it.okH)/2:null);
+    var okTxt=it.ol||(typeof it.okL==='number'?'沖縄相場 ¥'+it.okL.toLocaleString()+'〜¥'+it.okH.toLocaleString():'—');
+    var gap=(usJ&&okMid)?Math.round((1-okMid/usJ)*100):null;
+    var pos=gap===null?'':(gap<25?'割高リスク':gap>55?'値上げ余地':'帯内');
+    html+='<tr><td>'+it.n+'</td><td>$'+(it.m%1?it.m.toFixed(2):it.m)+'</td><td style="font-size:.72rem">'+it.r+'</td>'+
+      '<td>'+(usJ!==null?'¥'+Math.round(usJ).toLocaleString():na)+'</td><td style="font-size:.74rem">'+okTxt+'</td>'+
+      '<td>'+(gap===null?(okMid===null?'参考':na):'<span style="color:'+COLP[pos]+'">'+(gap>=0?gap+'%割安':Math.abs(gap)+'%割高')+'・'+pos+'</span>')+'</td><td>調査・'+it.e+'</td></tr>';
+  });
+  tb.innerHTML=html;
+  var hr=document.getElementById('usmed-hour');
+  if(hr){
+    if(fx===null){ hr.innerHTML='1時間換算：'+na; }
+    else {
+      var d4=20000/fx, ds=3000/fx;
+      hr.innerHTML='1時間換算（為替のみ・補正なし）：FTOの4Dは1時間枠 ¥20,000＝約$'+d4.toFixed(0)+'。米国は同じ保証で$190〜220、同じスキャン時間で約$159（分単位・見えなくても課金）。'+
+        'FTOのシッター ¥3,000/h＝約$'+ds.toFixed(2)+'/h（米国中央値$26.24/hの約'+Math.round(ds/26.24*100)+'%）。';
+    }
+  }
+}
+
 function renderBiz(cat){
+  try{ renderUsMedian(); }catch(e){ console.warn('usmed',e); }
   cat=cat||'all';
   var fx=S.fx||153.36; var cpi=S.cpi||3.5;  // CPI統一: runSim=4.0%と整合
   var catColors={'ftc':'#00D4AA','food':'#F4C842','life':'#4ADE80','beauty':'#A78BFA','retail':'#60A5FA','exp':'#FF7F50','edu':'#F472B6'};
@@ -3462,6 +3535,7 @@ function loadFresh(){
     // [R-12/F33] 欠損系列をMOCKで埋めない（取得できなかった系列は「—」表示）
     data.fredVals=fredVals;
     S.dataState='live'; S.staleLabel=null;
+    try{ document.querySelectorAll('.fxna-note').forEach(function(e){e.style.display='none';}); }catch(e){}
     cacheSet(data); applyData(data,false); lastGoodSave(data); if(!RD.overview) renderOverview();
     // [R-08/F25] corsproxy.io経由のクライアント側Yahoo Financeライブ上書きは撤去した
     // （ユーザー確認済み・2026-08-27）。外部依存ゼロを優先する。USD/JPYは
@@ -4284,14 +4358,15 @@ function renderSectorDiag(){
     var COL={'良好':'#00D4AA','機能（コスト高）':'#4ADE80','横ばい':'#F4C842','鈍化':'#FF7F50','機能不全':'#FF4D6A'};
     var rows=[
       {s:'AI・データセンター投資',st:'良好',v:'4社計 約$7,300億（前年比+60%）。決算後に株価急落＝回収への疑問',d:'2026-10-29',e:'調査・B'},
-      {s:'銀行の収益',st:'良好',v:'FDIC Q2 純利益$901億・問題銀行47行／JPM Q3 純利益約$153億（カード貸倒は横ばい）',d:'2026-10-13',e:'調査・B'},
+      {s:'銀行の収益',st:'良好',v:'FDIC Q3 純利益$848億（前期比−5.9%・前年比+7.0%）、ROA 1.28%、問題銀行39行',d:'2026-11-24',e:'調査・B'},
+      {s:'金融政策（FRB）',st:'機能（コスト高）',v:'12/9 FOMCで+0.25pt→誘導目標4.00〜4.25%（年内2回目の利上げ）。2027年末の中央値見通し4.6%',d:'2026-12-09',e:'調査・B'},
       {s:'陸運（トラック・鉄道）',st:'機能（コスト高）',v:'Cass出荷+1.9%・運賃+10.1%、AAR鉄道+8.5%'+(ds?'／軽油 $'+ds.value.toFixed(2)+'/gal':''),d:ds?q(ds.date):'2026-10-17',e:ds?'自動+調査':'調査・B'},
       {s:'海運（コンテナ）',st:'機能（コスト高）',v:'上海→LA $7,835/FEU（ホルムズ危機後のピーク圏）',d:'2026-10-01',e:'調査・B'},
       {s:'マクロ成長',st:'横ばい',v:gdp?('実質GDP '+(gdp.value>=0?'+':'')+gdp.value.toFixed(1)+'%（前期比年率）'):'GDP --',d:gdp?q(gdp.date):'—',e:'自動・A'},
       {s:'クレジットカード返済',st:'横ばい',v:dq?('延滞率 '+dq.value.toFixed(2)+'%（前期'+(typeof dq.prev==='number'?dq.prev.toFixed(2):'--')+'%）'):'--',d:dq?q(dq.date):'—',e:'自動・A'},
-      {s:'商業不動産',st:'鈍化',v:'CMBS延滞7.87%（9月8.02%）、オフィス12.33%で過去最高（Trepp 10月）',d:'2026-10-31',e:'調査・B'},
+      {s:'商業不動産',st:'鈍化',v:'CMBS延滞7.73%（10月7.87%・2か月連続低下）、オフィスは11%台後半で高止まり（Trepp 11月）',d:'2026-11-30',e:'調査・B'},
       {s:'プライベートクレジット',st:'機能不全',v:'デフォルト率6.0〜6.1%で過去最高（Fitch・4〜7月）、BDC解約申請9.8%（Q3）を5%上限で制限',d:'2026-09-30',e:'調査・B'},
-      {s:'雇用',st:'横ばい',v:(pay&&typeof pay.prev==='number'?('雇用者数 前月比 '+((pay.value-pay.prev)>=0?'+':'')+Math.round(pay.value-pay.prev).toLocaleString()+'千人'):'雇用 --')+(u6?'／U-6 '+u6.value.toFixed(1)+'%':''),d:pay?q(pay.date):'—',e:'自動・A'},
+      {s:'雇用',st:(pay&&typeof pay.prev==='number'&&(pay.value-pay.prev)<0)?'鈍化':'横ばい',v:(pay&&typeof pay.prev==='number'?('雇用者数 前月比 '+((pay.value-pay.prev)>=0?'+':'')+Math.round(pay.value-pay.prev).toLocaleString()+'千人'):'雇用 --')+(u6?'／U-6 '+u6.value.toFixed(1)+'%':''),d:pay?q(pay.date):'—',e:'自動・A'},
       {s:'新卒（大卒22〜27歳）の就職',st:'鈍化',v:'失業率 約5.6%（全体を上回る反転）、不完全就業 約42%（NY連銀 Q2）',d:'2026-06-30',e:'調査・B'},
       {s:'インフレ（物価安定）',st:'鈍化',v:'CPI '+(cpiYoY!==null?cpiYoY.toFixed(1)+'%':'--')+(cc&&typeof cc.yoy==='number'?'／コアCPI '+cc.yoy.toFixed(1)+'%':'')+(cp&&typeof cp.yoy==='number'?'／コアPCE '+cp.yoy.toFixed(1)+'%':''),d:cc?q(cc.date):'—',e:'自動・A'},
       {s:'消費者心理',st:'鈍化',v:'ミシガン大 '+(um!==null?um.toFixed(1):'--'),d:S.umichDate?S.umichDate.slice(0,7):'—',e:'自動・A'},
