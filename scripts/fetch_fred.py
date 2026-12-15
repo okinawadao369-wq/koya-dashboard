@@ -365,7 +365,10 @@ for _sid, _label in [("DRCCLACBS", "クレジットカード延滞率(商業銀�
                      ("CPILFESL", "コアCPI(指数)"),
                      ("PCEPILFE", "コアPCE(指数)"),
                      ("U6RATE", "U-6失業率(不完全就業含む・%)"),
-                     ("THREEFYTP10", "10年債タームプレミアム(Kim-Wright・%)")]:
+                     ("THREEFYTP10", "10年債タームプレミアム(Kim-Wright・%)"),
+                     # [2026-12-16追加] 政策金利の誘導目標レンジ（FOMC決定を日次で反映）
+                     ("DFEDTARU", "FF誘導目標 上限(%)"),
+                     ("DFEDTARL", "FF誘導目標 下限(%)")]:
     time.sleep(1.5)
     _obs = fetch_fred(_sid, 14)
     if _obs:
