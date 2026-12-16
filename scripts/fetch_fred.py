@@ -604,6 +604,113 @@ print(f"\n✅ {OUT_PATH} を書き出しました")
 print(f"🎯 koya経営スコア: {koya_score}/100 [{koya_signal}]")
 print(f"   USD/JPY={fx}  VIX={vix}  S&P500={sp}  WTI={wti}")
 
+# ── [2026-12-16追加] 数値台帳①「日次スナップショット」取り込み用CSV ─────────────
+# data/daily_snapshot.csv に、日本時間の1日1行（同じ日は後の実行で上書き）を蓄積する。
+# スプレッドシート側は IMPORTDATA でこのCSVを読むだけ（ダッシュボード→シートの一方向）。
+# 列は台帳①の23列と同じ。式は台帳README・ダッシュボードと同じ。失敗してもデータ取得は止めない。
+try:
+    import csv as _csv
+    import glob as _glob
+    import re as _re
+    _JST = timezone(timedelta(hours=9))
+    _CUTOFF = "2026-11-21"  # これ以前は台帳①に手書き・バックフィル済みの行がある
+    _root = os.path.dirname(os.path.abspath(OUT_PATH))
+    _csv_path = os.path.join(_root, "data", "daily_snapshot.csv")
+    os.makedirs(os.path.dirname(_csv_path), exist_ok=True)
+
+    def _anchor(key, lo, hi):
+        try:
+            _h = open(os.path.join(_root, "index.html"), encoding="utf-8").read()
+            _m = _re.search(key + r":\s*\{[^\n]*?usLow:\s*([\d.]+),\s*usHigh:\s*([\d.]+)", _h)
+            if _m:
+                return (float(_m.group(1)) + float(_m.group(2))) / 2
+        except Exception:
+            pass
+        return (lo + hi) / 2
+    _MID2D, _MID4D = _anchor("ft_2d", 75, 175), _anchor("ft_4d", 100, 300)
+
+    def _yoy(arr):
+        s = sorted(arr or [], key=lambda x: x["date"])
+        idx = {x["date"][:7]: x["value"] for x in s}
+        for p in reversed(s):
+            b = idx.get(f"{int(p['date'][:4]) - 1}-{p['date'][5:7]}")
+            if b:
+                return round((p["value"] / b - 1) * 100, 2), p["date"][:7]
+        return None, ""
+
+    def _row(d, src):
+        t = datetime.fromisoformat(d["updated"].replace("Z", "+00:00")).astimezone(_JST)
+        L = d.get("latest", {}); fx = L.get("DEXJPUS")
+        if not fx:
+            return None
+        cpi, cm = _yoy((d.get("series") or {}).get("CPIAUCSL"))
+        adj = 1 + (cpi if cpi is not None else 3.5) / 200
+        gap = lambda p, mid: round((1 - p / (mid * adj * fx)) * 100, 1)
+        m = t.month
+        season = "ピーク（拡大）" if 5 <= m <= 8 else ("ピーク前（拡大準備）" if m in (3, 4) else "閑散期（維持）")
+        sc = d.get("koya_score")
+        verdict = "調整" if (fx < 145 or (sc is not None and sc < 45)) else season.split("（")[1].rstrip("）")
+        um = d.get("umich") or {}; ur = d.get("us_reality") or {}
+        oil = L.get("DCOILWTICO"); dsl = (ur.get("GASDESW") or {}).get("value")
+        alert = ""
+        if oil and dsl:
+            alert = "警戒" if (oil >= 95 or dsl >= 5) else ("平常" if (oil < 80 and dsl < 4.2) else "WATCH")
+        v = lambda x: "" if x is None else x
+        return [t.strftime("%Y-%m-%d"), t.strftime("%H:%M"), fx, v(L.get("FEDFUNDS")), v(L.get("UNRATE")),
+                v(cpi), cm, v(um.get("value") if um.get("newer_than_fred") else L.get("UMCSENT")),
+                v(L.get("VIX")), v(L.get("SP500")), v(oil), v(dsl), v(L.get("DGS10")), v(sc), v(d.get("koya_signal")),
+                gap(15000, _MID2D), gap(20000, _MID4D), gap(23000, _MID4D), round(20000 / fx, 1),
+                season, verdict, alert, src]
+
+    _rows = {}
+    if os.path.exists(_csv_path):
+        with open(_csv_path, encoding="utf-8", newline="") as f:
+            for r in _csv.reader(f):
+                if r and _re.match(r"\d{4}-\d{2}-\d{2}$", r[0]):
+                    _rows[r[0]] = r
+    else:
+        # 初回: リポジトリの日次ファイルから作る（日本時間の各日の終わり時点の値）
+        _snaps = []
+        for p in sorted(_glob.glob(os.path.join(_root, "data", "20*.json"))):
+            try:
+                _d = json.load(open(p, encoding="utf-8"))
+                _r = _row(_d, "data/" + os.path.basename(p))
+                if _r:
+                    _snaps.append((_d["updated"], _r))
+            except Exception:
+                continue
+        _snaps.sort(key=lambda x: x[0])
+        for _, _r in _snaps:
+            if _r[0] > _CUTOFF:
+                _rows[_r[0]] = _r  # 同じ日本時間の日付は後のものが勝つ
+
+    _cur = _row(output, "data/" + output["updated"][:10] + ".json")
+    if _cur and _cur[0] > _CUTOFF:
+        _rows[_cur[0]] = _cur
+
+    # 取得が1日まるごと無かった日は、前日の値を「新規取得なし」として埋める（日付を連続させる）
+    if _rows:
+        _ds = sorted(_rows)
+        _d0 = datetime.strptime(_ds[0], "%Y-%m-%d"); _d1 = datetime.strptime(_ds[-1], "%Y-%m-%d")
+        _prev = None; _k = _d0
+        while _k <= _d1:
+            _key = _k.strftime("%Y-%m-%d")
+            if _key in _rows:
+                _prev = _rows[_key]
+            elif _prev:
+                _fill = list(_prev); _fill[0] = _key
+                _fill[-1] = "新規取得なし（" + str(_prev[-1]) + "の値を継続）"
+                _rows[_key] = _fill
+            _k += timedelta(days=1)
+
+    with open(_csv_path, "w", encoding="utf-8", newline="") as f:
+        _w = _csv.writer(f)
+        for _key in sorted(_rows):
+            _w.writerow(_rows[_key])
+    print(f"  [daily_snapshot.csv] {len(_rows)}行（最新 {sorted(_rows)[-1] if _rows else '-'}）")
+except Exception as _e:
+    print(f"  [daily_snapshot.csv] 生成をスキップ: {_e}", file=sys.stderr)
+
 summary = f"v8.0 [{koya_signal}] {koya_score:.0f}pt USD={fx} VIX={vix} SP={sp} {output['updated'][:10]}"
 gh_out = os.environ.get("GITHUB_OUTPUT")
 if gh_out:
