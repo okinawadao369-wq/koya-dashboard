@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T00:20:45.136826Z",
+  "updated": "2026-12-16T05:57:08.936813Z",
   "series": {
     "DEXJPUS": [
       {
@@ -757,6 +757,22 @@
     ]
   },
   "latest": {
+    "DEXJPUS": 161.96,
+    "FEDFUNDS": 3.88,
+    "UNRATE": 4.0,
+    "CPIAUCSL": 337.196,
+    "CPIFABSL": 350.498,
+    "AHETPI": 32.86,
+    "DGS10": 4.86,
+    "T10YIE": 2.07,
+    "UMCSENT": 48.0,
+    "GS2": 4.68,
+    "DCOILWTICO": 76.39,
+    "VIX": 25.4,
+    "SP500": 6893.46,
+    "DEXJPUS_source": "Yahoo Finance RT 2026-12-16 14:56 JST"
+  },
+  "prev_latest": {
     "DEXJPUS": 161.79,
     "FEDFUNDS": 3.88,
     "UNRATE": 4.0,
@@ -772,36 +788,20 @@
     "SP500": 6893.46,
     "DEXJPUS_source": "Yahoo Finance RT 2026-12-16 09:20 JST"
   },
-  "prev_latest": {
-    "DEXJPUS": 161.93,
-    "FEDFUNDS": 3.88,
-    "UNRATE": 4.0,
-    "CPIAUCSL": 337.196,
-    "CPIFABSL": 350.498,
-    "AHETPI": 32.86,
-    "DGS10": 4.88,
-    "T10YIE": 2.08,
-    "UMCSENT": 48.0,
-    "GS2": 4.68,
-    "DCOILWTICO": 77.07,
-    "VIX": 23.92,
-    "SP500": 6984.58,
-    "DEXJPUS_source": "Yahoo Finance RT 2026-12-15 21:01 JST"
-  },
   "deltas": {
-    "DEXJPUS": -0.14,
+    "DEXJPUS": 0.17,
     "FEDFUNDS": null,
     "UNRATE": null,
     "CPIAUCSL": null,
     "CPIFABSL": null,
     "AHETPI": null,
-    "DGS10": -0.02,
-    "T10YIE": -0.01,
+    "DGS10": null,
+    "T10YIE": null,
     "UMCSENT": null,
     "GS2": null,
-    "DCOILWTICO": -1.17,
-    "VIX": 1.48,
-    "SP500": -91.12
+    "DCOILWTICO": 0.49,
+    "VIX": null,
+    "SP500": null
   },
   "alerts": {
     "DEXJPUS": "green",
@@ -839,18 +839,8 @@
   "vix_note": "VIX=25.4 市場警戒ゾーン突破（>20）",
   "sp500_note": "S&P500=6893.46",
   "fx_intervention_alert": null,
-  "contributions": [
-    {
-      "indicator": "VIX",
-      "score_before": 42,
-      "score_after": 25,
-      "koya_score_contribution": -1.36,
-      "contribution_pct": 100.0
-    }
-  ],
-  "anomaly_flags": [
-    "VIX: 42→25pt (-17pt) 要確認"
-  ],
+  "contributions": [],
+  "anomaly_flags": [],
   "fallback_indicators": [],
   "decision_triggers": [
     {
@@ -859,13 +849,8 @@
       "message": "積極展開フェーズ。高単価・新メニュー投入に最適タイミング。"
     },
     {
-      "level": "yellow",
-      "indicator": "急変異常値フラグ",
-      "message": "VIX: 42→25pt (-17pt) 要確認"
-    },
-    {
       "level": "green",
-      "indicator": "USD/JPY ¥161.790",
+      "indicator": "USD/JPY ¥161.960",
       "message": "軍属購買力MAX水準。高単価メニュー投入好機。"
     },
     {
@@ -880,7 +865,7 @@
     },
     {
       "level": "green",
-      "indicator": "WTI原油 $75.90",
+      "indicator": "WTI原油 $76.39",
       "message": "安定。可処分所得への圧力なし。"
     },
     {
