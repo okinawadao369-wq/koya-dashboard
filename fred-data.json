@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T05:57:08.936813Z",
+  "updated": "2026-12-16T17:14:17.610490Z",
   "series": {
     "DEXJPUS": [
       {
@@ -642,7 +642,7 @@
     "VIX": [
       {
         "date": "2026-12-16",
-        "value": 25.4
+        "value": 24.55
       },
       {
         "date": "2026-12-15",
@@ -700,7 +700,7 @@
     "SP500": [
       {
         "date": "2026-12-16",
-        "value": 6893.46
+        "value": 6935.67
       },
       {
         "date": "2026-12-15",
@@ -757,6 +757,22 @@
     ]
   },
   "latest": {
+    "DEXJPUS": 162.15,
+    "FEDFUNDS": 3.88,
+    "UNRATE": 4.0,
+    "CPIAUCSL": 337.196,
+    "CPIFABSL": 350.498,
+    "AHETPI": 32.86,
+    "DGS10": 4.86,
+    "T10YIE": 2.07,
+    "UMCSENT": 48.0,
+    "GS2": 4.68,
+    "DCOILWTICO": 78.09,
+    "VIX": 24.55,
+    "SP500": 6935.67,
+    "DEXJPUS_source": "Yahoo Finance RT 2026-12-17 02:13 JST"
+  },
+  "prev_latest": {
     "DEXJPUS": 161.96,
     "FEDFUNDS": 3.88,
     "UNRATE": 4.0,
@@ -772,24 +788,8 @@
     "SP500": 6893.46,
     "DEXJPUS_source": "Yahoo Finance RT 2026-12-16 14:56 JST"
   },
-  "prev_latest": {
-    "DEXJPUS": 161.79,
-    "FEDFUNDS": 3.88,
-    "UNRATE": 4.0,
-    "CPIAUCSL": 337.196,
-    "CPIFABSL": 350.498,
-    "AHETPI": 32.86,
-    "DGS10": 4.86,
-    "T10YIE": 2.07,
-    "UMCSENT": 48.0,
-    "GS2": 4.68,
-    "DCOILWTICO": 75.9,
-    "VIX": 25.4,
-    "SP500": 6893.46,
-    "DEXJPUS_source": "Yahoo Finance RT 2026-12-16 09:20 JST"
-  },
   "deltas": {
-    "DEXJPUS": 0.17,
+    "DEXJPUS": 0.19,
     "FEDFUNDS": null,
     "UNRATE": null,
     "CPIAUCSL": null,
@@ -799,9 +799,9 @@
     "T10YIE": null,
     "UMCSENT": null,
     "GS2": null,
-    "DCOILWTICO": 0.49,
-    "VIX": null,
-    "SP500": null
+    "DCOILWTICO": 1.7,
+    "VIX": -0.85,
+    "SP500": 42.21
   },
   "alerts": {
     "DEXJPUS": "green",
@@ -819,7 +819,7 @@
     "SP500": "yellow"
   },
   "scores": {
-    "DEXJPUS": 95,
+    "DEXJPUS": 80,
     "FEDFUNDS": 75,
     "UNRATE": 85,
     "CPIAUCSL": 50,
@@ -830,42 +830,65 @@
     "UMCSENT": 55,
     "GS2": 70,
     "DCOILWTICO": 85,
-    "VIX": 25,
+    "VIX": 42,
     "SP500": 55
   },
-  "koya_score": 74.8,
+  "koya_score": 72.4,
   "koya_signal": "GO",
   "spread_dgs10_gs2": "+0.180%",
-  "vix_note": "VIX=25.4 市場警戒ゾーン突破（>20）",
-  "sp500_note": "S&P500=6893.46",
+  "vix_note": "VIX=24.55 市場警戒ゾーン突破（>20）",
+  "sp500_note": "S&P500=6935.67",
   "fx_intervention_alert": null,
-  "contributions": [],
-  "anomaly_flags": [],
+  "contributions": [
+    {
+      "indicator": "DEXJPUS",
+      "score_before": 95,
+      "score_after": 80,
+      "koya_score_contribution": -3.75,
+      "contribution_pct": 73.4
+    },
+    {
+      "indicator": "VIX",
+      "score_before": 25,
+      "score_after": 42,
+      "koya_score_contribution": 1.36,
+      "contribution_pct": 26.6
+    }
+  ],
+  "anomaly_flags": [
+    "DEXJPUS: 95→80pt (-15pt) 要確認",
+    "VIX: 25→42pt (+17pt) 要確認"
+  ],
   "fallback_indicators": [],
   "decision_triggers": [
     {
       "level": "green",
-      "indicator": "koya総合スコア 75/100 [GO]",
+      "indicator": "koya総合スコア 72/100 [GO]",
       "message": "積極展開フェーズ。高単価・新メニュー投入に最適タイミング。"
     },
     {
-      "level": "green",
-      "indicator": "USD/JPY ¥161.960",
-      "message": "軍属購買力MAX水準。高単価メニュー投入好機。"
+      "level": "yellow",
+      "indicator": "急変異常値フラグ",
+      "message": "DEXJPUS: 95→80pt (-15pt) 要確認; VIX: 25→42pt (+17pt) 要確認"
     },
     {
       "level": "red",
-      "indicator": "VIX恐怖指数 25.40",
+      "indicator": "USD/JPY ¥162.150",
+      "message": "BOJ介入リスク域。ドル建て明示検討。"
+    },
+    {
+      "level": "red",
+      "indicator": "VIX恐怖指数 24.55",
       "message": "市場警戒ゾーン突破(>20)。本国の節約意識上昇に注意。"
     },
     {
       "level": "yellow",
-      "indicator": "S&P500 6,893",
+      "indicator": "S&P500 6,936",
       "message": "良好水準。本国資産効果継続。"
     },
     {
       "level": "green",
-      "indicator": "WTI原油 $76.39",
+      "indicator": "WTI原油 $78.09",
       "message": "安定。可処分所得への圧力なし。"
     },
     {
@@ -983,7 +1006,7 @@
     "DFEDTARU": {
       "label": "FF誘導目標 上限(%)",
       "value": 4.25,
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "prev": 4.25,
       "source": "FRED",
       "status": "ok"
@@ -991,7 +1014,7 @@
     "DFEDTARL": {
       "label": "FF誘導目標 下限(%)",
       "value": 4.0,
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "prev": 4.0,
       "source": "FRED",
       "status": "ok"
