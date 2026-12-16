@@ -830,7 +830,7 @@ GBPI = プレゼンス安心指数 × 0.6 + (100 − 緩和後ストレス) × 0
       </table></div>
       <div class="margin-note" id="usmed-hour" style="margin-top:8px"></div>
       <div class="margin-note" style="margin-top:6px">位置の見方：割安率25〜55%＝心理的価格帯の「帯内」（米国の感覚で安心して買える）、25%未満＝割高リスク、55%超＝値上げ余地（安すぎると品質を疑われる可能性）。円換算＝米国中央値×(1＋米CPI÷2)×USD/JPY（羅針盤・業種表と同じ式）。州差の目安：CA・NY・ハワイ等の高コスト州は全米中央値の約+30%、南部・中西部の低コスト州は約−10〜−30%。</div>
-      <div class="margin-note" style="margin-top:6px;border-left:3px solid #F4C842;padding-left:8px">アンカー見直し提案（未適用・管理者の判断待ち）：カジュアルランチ US$12〜20→$11〜17（中央値$13.5と−16%差）／ペット訪問 $20〜35→$18〜30（Rover平均$21.80と−21%差）／家族・ニューボーン写真 $600〜1,500→$300〜700（基本$150〜200・パッケージ$299〜499が中心）。</div>
+      <div class="margin-note" style="margin-top:6px;border-left:3px solid #F4C842;padding-left:8px">アンカー改定（2026-12-16 経営者承認・適用済み）：カジュアルランチ US$12〜20→$11〜17／ペット訪問 $20〜35→$18〜30／家族・ニューボーン写真 $600〜1,500→$300〜700。</div>
       <div class="src-note" style="margin-top:6px">出典（2026-11〜12に確認）：米4D/2Dスタジオ公開価格（全米サンプルの中央値）／UrbanSitter 2026 Babysitting Rates／Toast（コーヒー価格）／Tidy・Angi（ハウスクリーニング）／Rover（ペット訪問）／MDsave（鍼灸）／Thumbtack（写真）／ドゥーラ各社公開料金。沖縄側はBTYPEの沖縄相場（okLow〜okHigh）とFTO料金。</div>
     </div>
 
@@ -1775,7 +1775,7 @@ sentimentAdj = 1 + (CPI前年比/100) × 0.5   ※体感インフレは公式CPI
 // ════════════════════════════════════════════════
 // CONSTANTS & DATA
 // ════════════════════════════════════════════════
-var CACHE_KEY = 'koya_v307';
+var CACHE_KEY = 'koya_v308';
 var CACHE_TTL = 4 * 60 * 60 * 1000;
 var SOFA = 47000; /* R-10 2026-09-05: 一次ソース2件が収束 — USNH沖縄公表の受給者数47,000（okinawa.tricare.mil/About-Us）と沖縄県基地対策課の最終公表値47,300（2011-06末、以降米側非提供）。旧値80,000は出典不明のため差し替え。詳細は『【KOYA】FTOターゲット層人口インテリジェンスDB 2026-09』を参照 */
 
@@ -1824,12 +1824,12 @@ var BTYPE = {
   ft_sit1:{okLow:19800,okHigh:24000,okEv:'B: 沖縄の民間シッター ¥3,300/h(ワールドキッズ・Veltra)×6h＋交通費。公的ファミサポは¥600/h',label:'FamilyTreeOki｜ベビーシッター',    cat:'ftc',usLow:114,usHigh:179,ftcDef:18000,monthlyPerPerson:4.0,note:'一般ベビーシッター (6h相当)(2026/08調査:時給$19-29.87(全米平均$23-26)・前年比+4.9%で一般物価上昇3%を上回る 出典urbansitter.com/sittercity.com)'},
   ft_med: {okLow:25000,okHigh:40000,okEv:'C: 助産院の宿泊型 基本料¥25,000〜32,000/泊(岡山市2026一覧)。沖縄の自費料金は未確認',label:'FamilyTreeOki｜産後ケア(宿泊1泊)',  cat:'ftc',usLow:700,usHigh:1400,ftcDef:70000,monthlyPerPerson:2.0,note:'宿泊型産後リトリート1泊＝宿泊+24h新生児ケア+食事(2026/09調査:米国$700-1,400/泊。Boram NY $843・Sanu DC $1,045・Ahma&Co CA $1,740。※在宅オーバーナイトドゥーラ$250-450は宿泊・食事を含まない別カテゴリ。FTO実売価格70,000円/泊は2026-09-17に初回利用開始 出典time.com/peacockparent.com/yuzicare.com)'},
   cafe:   {okLow:450,okHigh:650,okEv:'D: 国内チェーンのラテ概算',label:'飲食｜カフェ/ラテ・ドリンク',     cat:'food',usLow:4,  usHigh:7,  ftcDef:700,  monthlyPerPerson:80, note:'カフェラテ1杯相当(2026調査:全米平均$4-5.60・都市部$5-7)'},
-  lunch:  {okLow:900,okHigh:1500,okEv:'D: 沖縄の外食ランチ概算',label:'飲食｜カジュアルランチ',           cat:'food',usLow:12, usHigh:20, ftcDef:1500, monthlyPerPerson:40, note:'ランチ1食(2026-11-10調査: Fooda Price Index平均$14.17(2026/4)・Huel「都市部$12-15」・上限$20。推論B)'},
+  lunch:  {okLow:900,okHigh:1500,okEv:'D: 沖縄の外食ランチ概算',label:'飲食｜カジュアルランチ',           cat:'food',usLow:11, usHigh:17, ftcDef:1500, monthlyPerPerson:40, note:'ランチ1食(2026-12-16改定・経営者承認: 全米中央値 約$13.5・相場$12-15。旧$12-20。推論B)'},
   dinner: {okLow:6000,okHigh:12000,okEv:'D: 4人家族の外食概算',label:'飲食｜ファミリーディナー',         cat:'food',usLow:70, usHigh:150,ftcDef:8000, monthlyPerPerson:20, note:'ファミリー4人分(2026-11-10調査: 控えめな着席$70-110、前菜・飲料・デザート込みで$150超(WTOP/GOBankingRates 2026)。推論B)'},
   premium:{okLow:10000,okHigh:25000,okEv:'D: 記念日2名コース概算',label:'飲食｜プレミアムディナー/記念日',  cat:'food',usLow:200,usHigh:500,ftcDef:18000,monthlyPerPerson:5,  note:'2名記念日コース'},
   house:  {okLow:35000,okHigh:50000,okEv:'B: 沖縄3LDK ¥44,000〜49,800(ミツモア)。全体清掃で作業範囲は米国の通常清掃より広い',label:'生活｜ハウスクリーニング',         cat:'life',usLow:130,usHigh:220,ftcDef:20000,monthlyPerPerson:2,  note:'3LDK相当・通常清掃(2026-11-10調査: Angi/Housecall Pro $130-200・Tidy平均$180。深掃除は$150-300。推論B)'},
   car:    {okLow:15000,okHigh:30000,okEv:'D: 国内の車内クリーニング概算',label:'生活｜車内外クリーニング',         cat:'life',usLow:150,usHigh:400,ftcDef:12000,monthlyPerPerson:3,  note:'フルディテール(2026-11-10再調査: 全米$150-400、セダン平均$220・SUV平均$310(costinsighthub 2026/4)。推論B)'},
-  pet:    {okLow:3000,okHigh:4400,okEv:'B: 国内ペットシッター1回 ¥3,000〜4,400(くらしのマーケット掲載、沖縄か未確認)',label:'生活｜ペットシッター/訪問',        cat:'life',usLow:20, usHigh:35, ftcDef:3000, monthlyPerPerson:5,  note:'30分訪問1回(2026-11-10再調査: Rover平均$21.80(2025/9データ)・2026相場$20-35、都市部+25〜50%。推論B)'},
+  pet:    {okLow:3000,okHigh:4400,okEv:'B: 国内ペットシッター1回 ¥3,000〜4,400(くらしのマーケット掲載、沖縄か未確認)',label:'生活｜ペットシッター/訪問',        cat:'life',usLow:18, usHigh:30, ftcDef:3000, monthlyPerPerson:5,  note:'30分訪問1回(2026-12-16改定・経営者承認: Rover平均$21.80・都市部+25〜50%。旧$20-35。推論B)'},
   trans:  {okLow:3000,okHigh:8000,okEv:'D: 国内の医療通訳 時間単価の概算',label:'生活｜通訳・行政/病院同行',        cat:'life',usLow:50, usHigh:100,ftcDef:6000, monthlyPerPerson:2,  note:'1時間同行(2026-11-10再調査: 通訳者への報酬は$25-30/h(Salary.com/Indeed 2026)。顧客への請求額$50-100は推計のまま・競合仮説C)'},
   hair:   {okLow:4700,okHigh:10900,okEv:'B: 那覇の美容室 カット+カラー ¥4,700〜10,900(ホットペッパー掲載)',label:'美容｜女性カット/カラー',          cat:'beauty',usLow:100,usHigh:250,ftcDef:12000,monthlyPerPerson:8,note:'カット+カラー(2026-11-10調査: カット中央値$75・カラー$70-215、高級店は$400超(Boston Globe 2026/11)。推論B)'},
   massage:{okLow:3200,okHigh:4300,okEv:'B: 沖縄のもみほぐし60分 ¥3,200〜4,300(ホットペッパー/エキテン掲載)',label:'美容｜マッサージ60分',             cat:'beauty',usLow:70, usHigh:130,ftcDef:10000,monthlyPerPerson:12,note:'60分全身(2026-11-10調査: 全米$60-130、多くは$75-100(チップ別)、NYC $120-200。推論B)'},
@@ -1837,7 +1837,7 @@ var BTYPE = {
   acu_combo:{okLow:6000,okHigh:12000,okEv:'D: 鍼灸＋マッサージの組合せ概算',label:'🌟 FTO｜60分Acu-Wellnessコンボ', cat:'beauty',usLow:180,usHigh:260,ftcDef:15800,monthlyPerPerson:8, note:'鍼灸+マッサージ+PEMF 新メニュー(PDF調査:avg$220)'},
   hbeat:  {label:'小売｜Heartbeat Animal記念品',    cat:'retail',usLow:40, usHigh:80, ftcDef:5500, monthlyPerPerson:1.5,note:'ベビー胎動記念品'},
   baby:   {label:'小売｜ベビー/マタニティ用品',     cat:'retail',usLow:30, usHigh:100,ftcDef:6000, monthlyPerPerson:10, note:'消耗品含むセット'},
-  photo:  {okLow:20000,okHigh:50000,okEv:'D: 国内ニューボーンフォト概算',label:'体験｜家族/ニューボーン写真',     cat:'exp',usLow:600,usHigh:1500,ftcDef:35000,monthlyPerPerson:1,  note:'フルセッション(2026-11-10調査: 在宅ニューボーン$600-1,095(個別スタジオ2026料金表)、パッケージ$800-1,500超。競合仮説C)'},
+  photo:  {okLow:20000,okHigh:50000,okEv:'D: 国内ニューボーンフォト概算',label:'体験｜家族/ニューボーン写真',     cat:'exp',usLow:300,usHigh:700,ftcDef:35000,monthlyPerPerson:1,  note:'ニューボーン/家族写真(2026-12-16改定・経営者承認: Thumbtack基本$150-200・パッケージ$299-499・スタジオ$600-700を中心帯に。高級スタジオは$800-1,500超もあり。旧$600-1,500。競合仮説C)'},
   mini:   {okLow:8000,okHigh:20000,okEv:'D: 国内ミニ撮影概算',label:'体験｜ミニフォトセッション',       cat:'exp',usLow:180,usHigh:400,ftcDef:12000,monthlyPerPerson:2,  note:'15〜60分ミニ(2026-11-10調査: ミニ$180-695、平日$250・通常$350の例。競合仮説C)'},
   tour:   {okLow:2750,okHigh:7000,okEv:'B: 沖縄半日ツアー 大人¥2,750〜、シュノーケル¥4,000〜7,000(ベルトラ掲載)',label:'体験｜半日ツアー/アクティビティ', cat:'exp',usLow:45, usHigh:100,ftcDef:9000, monthlyPerPerson:3,  note:'半日小グループ1人(2026-11-10再調査: DC/NY $45-95(Trip.com/Tours4Fun 2026)。推論B)'},
   lesson: {okLow:2000,okHigh:4000,okEv:'D: 子ども英会話 1時間の概算',label:'教育｜語学/子どもレッスン',       cat:'edu',usLow:25, usHigh:60, ftcDef:5000, monthlyPerPerson:6,  note:'60分レッスン(2026-11-10調査: 子ども向け講師$20-50/h・地域平均$31(Care.com系)。推論B)'}
