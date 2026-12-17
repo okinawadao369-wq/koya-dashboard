@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T00:04:20.161645Z",
+  "updated": "2026-12-17T05:51:45.294222Z",
   "series": {
     "DEXJPUS": [
       {
@@ -757,6 +757,22 @@
     ]
   },
   "latest": {
+    "DEXJPUS": 162.09,
+    "FEDFUNDS": 3.88,
+    "UNRATE": 4.0,
+    "CPIAUCSL": 337.196,
+    "CPIFABSL": 350.498,
+    "AHETPI": 32.86,
+    "DGS10": 4.84,
+    "T10YIE": 2.09,
+    "UMCSENT": 48.0,
+    "GS2": 4.68,
+    "DCOILWTICO": 79.95,
+    "VIX": 23.77,
+    "SP500": 6974.08,
+    "DEXJPUS_source": "Yahoo Finance RT 2026-12-17 14:51 JST"
+  },
+  "prev_latest": {
     "DEXJPUS": 162.12,
     "FEDFUNDS": 3.88,
     "UNRATE": 4.0,
@@ -772,22 +788,6 @@
     "SP500": 6974.08,
     "DEXJPUS_source": "Yahoo Finance RT 2026-12-17 09:03 JST"
   },
-  "prev_latest": {
-    "DEXJPUS": 162.15,
-    "FEDFUNDS": 3.88,
-    "UNRATE": 4.0,
-    "CPIAUCSL": 337.196,
-    "CPIFABSL": 350.498,
-    "AHETPI": 32.86,
-    "DGS10": 4.86,
-    "T10YIE": 2.07,
-    "UMCSENT": 48.0,
-    "GS2": 4.68,
-    "DCOILWTICO": 78.09,
-    "VIX": 24.55,
-    "SP500": 6935.67,
-    "DEXJPUS_source": "Yahoo Finance RT 2026-12-17 02:13 JST"
-  },
   "deltas": {
     "DEXJPUS": -0.03,
     "FEDFUNDS": null,
@@ -795,13 +795,13 @@
     "CPIAUCSL": null,
     "CPIFABSL": null,
     "AHETPI": null,
-    "DGS10": -0.02,
-    "T10YIE": 0.02,
+    "DGS10": null,
+    "T10YIE": null,
     "UMCSENT": null,
     "GS2": null,
-    "DCOILWTICO": 0.71,
-    "VIX": -0.78,
-    "SP500": 38.41
+    "DCOILWTICO": 1.15,
+    "VIX": null,
+    "SP500": null
   },
   "alerts": {
     "DEXJPUS": "green",
@@ -850,7 +850,7 @@
     },
     {
       "level": "red",
-      "indicator": "USD/JPY ¥162.120",
+      "indicator": "USD/JPY ¥162.090",
       "message": "BOJ介入リスク域。ドル建て明示検討。"
     },
     {
@@ -865,7 +865,7 @@
     },
     {
       "level": "green",
-      "indicator": "WTI原油 $78.80",
+      "indicator": "WTI原油 $79.95",
       "message": "安定。可処分所得への圧力なし。"
     },
     {
