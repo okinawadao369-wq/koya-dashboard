@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T19:45:42.959358Z",
+  "updated": "2026-12-18T00:34:38.187165Z",
   "series": {
     "DEXJPUS": [
       {
@@ -351,6 +351,10 @@
     ],
     "DGS10": [
       {
+        "date": "2026-12-16",
+        "value": 4.9
+      },
+      {
         "date": "2026-12-15",
         "value": 4.84
       },
@@ -401,13 +405,13 @@
       {
         "date": "2026-11-27",
         "value": 4.94
-      },
-      {
-        "date": "2026-11-25",
-        "value": 4.85
       }
     ],
     "T10YIE": [
+      {
+        "date": "2026-12-17",
+        "value": 2.13
+      },
       {
         "date": "2026-12-16",
         "value": 2.09
@@ -458,10 +462,6 @@
       },
       {
         "date": "2026-11-30",
-        "value": 2.15
-      },
-      {
-        "date": "2026-11-27",
         "value": 2.15
       }
     ],
@@ -641,6 +641,10 @@
     ],
     "VIX": [
       {
+        "date": "2026-12-18",
+        "value": 20.38
+      },
+      {
         "date": "2026-12-17",
         "value": 20.42
       },
@@ -691,13 +695,13 @@
       {
         "date": "2026-12-05",
         "value": 21.67
-      },
-      {
-        "date": "2026-12-04",
-        "value": 21.97
       }
     ],
     "SP500": [
+      {
+        "date": "2026-12-18",
+        "value": 7196.6
+      },
       {
         "date": "2026-12-17",
         "value": 7181.11
@@ -749,14 +753,26 @@
       {
         "date": "2026-12-05",
         "value": 7297.07
-      },
-      {
-        "date": "2026-12-04",
-        "value": 7296.2
       }
     ]
   },
   "latest": {
+    "DEXJPUS": 161.57,
+    "FEDFUNDS": 3.88,
+    "UNRATE": 4.0,
+    "CPIAUCSL": 337.196,
+    "CPIFABSL": 350.498,
+    "AHETPI": 32.86,
+    "DGS10": 4.9,
+    "T10YIE": 2.13,
+    "UMCSENT": 48.0,
+    "GS2": 4.68,
+    "DCOILWTICO": 80.52,
+    "VIX": 20.38,
+    "SP500": 7196.6,
+    "DEXJPUS_source": "Yahoo Finance RT 2026-12-18 09:34 JST"
+  },
+  "prev_latest": {
     "DEXJPUS": 161.4,
     "FEDFUNDS": 3.88,
     "UNRATE": 4.0,
@@ -772,36 +788,20 @@
     "SP500": 7181.11,
     "DEXJPUS_source": "Yahoo Finance RT 2026-12-18 04:45 JST"
   },
-  "prev_latest": {
-    "DEXJPUS": 161.21,
-    "FEDFUNDS": 3.88,
-    "UNRATE": 4.0,
-    "CPIAUCSL": 337.196,
-    "CPIFABSL": 350.498,
-    "AHETPI": 32.86,
-    "DGS10": 4.84,
-    "T10YIE": 2.09,
-    "UMCSENT": 48.0,
-    "GS2": 4.68,
-    "DCOILWTICO": 79.94,
-    "VIX": 21.88,
-    "SP500": 6974.08,
-    "DEXJPUS_source": "Yahoo Finance RT 2026-12-17 22:01 JST"
-  },
   "deltas": {
-    "DEXJPUS": 0.19,
+    "DEXJPUS": 0.17,
     "FEDFUNDS": null,
     "UNRATE": null,
     "CPIAUCSL": null,
     "CPIFABSL": null,
     "AHETPI": null,
-    "DGS10": null,
-    "T10YIE": null,
+    "DGS10": 0.06,
+    "T10YIE": 0.04,
     "UMCSENT": null,
     "GS2": null,
-    "DCOILWTICO": 0.78,
-    "VIX": -1.46,
-    "SP500": 207.03
+    "DCOILWTICO": -0.2,
+    "VIX": -0.04,
+    "SP500": 15.49
   },
   "alerts": {
     "DEXJPUS": "green",
@@ -835,23 +835,12 @@
   },
   "koya_score": 74.2,
   "koya_signal": "GO",
-  "spread_dgs10_gs2": "+0.160%",
-  "vix_note": "VIX=20.42 市場警戒ゾーン突破（>20）",
-  "sp500_note": "S&P500=7181.11",
+  "spread_dgs10_gs2": "+0.220%",
+  "vix_note": "VIX=20.38 市場警戒ゾーン突破（>20）",
+  "sp500_note": "S&P500=7196.6",
   "fx_intervention_alert": null,
-  "contributions": [
-    {
-      "indicator": "DCOILWTICO",
-      "score_before": 85,
-      "score_after": 70,
-      "koya_score_contribution": -1.95,
-      "contribution_pct": 100.0
-    }
-  ],
-  "anomaly_flags": [
-    "DCOILWTICO: 85→70pt (-15pt) 要確認",
-    "SP500: 55→65pt (+10pt) 要確認"
-  ],
+  "contributions": [],
+  "anomaly_flags": [],
   "fallback_indicators": [],
   "decision_triggers": [
     {
@@ -860,28 +849,23 @@
       "message": "積極展開フェーズ。高単価・新メニュー投入に最適タイミング。"
     },
     {
-      "level": "yellow",
-      "indicator": "急変異常値フラグ",
-      "message": "DCOILWTICO: 85→70pt (-15pt) 要確認; SP500: 55→65pt (+10pt) 要確認"
-    },
-    {
       "level": "green",
-      "indicator": "USD/JPY ¥161.400",
+      "indicator": "USD/JPY ¥161.570",
       "message": "軍属購買力MAX水準。高単価メニュー投入好機。"
     },
     {
       "level": "red",
-      "indicator": "VIX恐怖指数 20.42",
+      "indicator": "VIX恐怖指数 20.38",
       "message": "市場警戒ゾーン突破(>20)。本国の節約意識上昇に注意。"
     },
     {
       "level": "yellow",
-      "indicator": "S&P500 7,181",
+      "indicator": "S&P500 7,197",
       "message": "良好水準。本国資産効果継続。"
     },
     {
       "level": "yellow",
-      "indicator": "WTI原油 $80.72",
+      "indicator": "WTI原油 $80.52",
       "message": "やや高め。生活費上昇分を価格説明に活用。"
     },
     {
