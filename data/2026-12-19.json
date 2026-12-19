@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T12:04:19.512058Z",
+  "updated": "2026-12-19T17:03:47.016829Z",
   "series": {
     "DEXJPUS": [
       {
@@ -770,7 +770,7 @@
     "DCOILWTICO": 80.69,
     "VIX": 17.39,
     "SP500": 7301.33,
-    "DEXJPUS_source": "Yahoo Finance RT 2026-12-19 21:03 JST"
+    "DEXJPUS_source": "Yahoo Finance RT 2026-12-20 02:03 JST"
   },
   "prev_latest": {
     "DEXJPUS": 161.78,
@@ -783,10 +783,10 @@
     "T10YIE": 2.14,
     "UMCSENT": 51.5,
     "GS2": 4.68,
-    "DCOILWTICO": 81.05,
+    "DCOILWTICO": 80.69,
     "VIX": 17.39,
     "SP500": 7301.33,
-    "DEXJPUS_source": "Yahoo Finance RT 2026-12-19 14:10 JST"
+    "DEXJPUS_source": "Yahoo Finance RT 2026-12-19 21:03 JST"
   },
   "deltas": {
     "DEXJPUS": null,
@@ -799,7 +799,7 @@
     "T10YIE": null,
     "UMCSENT": null,
     "GS2": null,
-    "DCOILWTICO": -0.36,
+    "DCOILWTICO": null,
     "VIX": null,
     "SP500": null
   },
@@ -983,7 +983,7 @@
     "DFEDTARU": {
       "label": "FF誘導目標 上限(%)",
       "value": 4.25,
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "prev": 4.25,
       "source": "FRED",
       "status": "ok"
@@ -991,7 +991,7 @@
     "DFEDTARL": {
       "label": "FF誘導目標 下限(%)",
       "value": 4.0,
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "prev": 4.0,
       "source": "FRED",
       "status": "ok"
