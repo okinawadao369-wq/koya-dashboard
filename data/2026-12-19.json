@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T21:17:22.371264Z",
+  "updated": "2026-12-19T23:55:26.502690Z",
   "series": {
     "DEXJPUS": [
       {
@@ -770,7 +770,7 @@
     "DCOILWTICO": 80.69,
     "VIX": 17.39,
     "SP500": 7301.33,
-    "DEXJPUS_source": "Yahoo Finance RT 2026-12-20 06:16 JST"
+    "DEXJPUS_source": "Yahoo Finance RT 2026-12-20 08:55 JST"
   },
   "prev_latest": {
     "DEXJPUS": 161.78,
@@ -786,7 +786,7 @@
     "DCOILWTICO": 80.69,
     "VIX": 17.39,
     "SP500": 7301.33,
-    "DEXJPUS_source": "Yahoo Finance RT 2026-12-20 02:03 JST"
+    "DEXJPUS_source": "Yahoo Finance RT 2026-12-20 06:16 JST"
   },
   "deltas": {
     "DEXJPUS": null,
