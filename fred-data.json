@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T12:14:49.810067Z",
+  "updated": "2026-12-20T17:21:56.866782Z",
   "series": {
     "DEXJPUS": [
       {
@@ -770,7 +770,7 @@
     "DCOILWTICO": 80.69,
     "VIX": 17.39,
     "SP500": 7301.33,
-    "DEXJPUS_source": "Yahoo Finance RT 2026-12-20 21:14 JST"
+    "DEXJPUS_source": "Yahoo Finance RT 2026-12-21 02:21 JST"
   },
   "prev_latest": {
     "DEXJPUS": 161.78,
@@ -786,7 +786,7 @@
     "DCOILWTICO": 80.69,
     "VIX": 17.39,
     "SP500": 7301.33,
-    "DEXJPUS_source": "Yahoo Finance RT 2026-12-20 13:58 JST"
+    "DEXJPUS_source": "Yahoo Finance RT 2026-12-20 21:14 JST"
   },
   "deltas": {
     "DEXJPUS": null,
@@ -983,7 +983,7 @@
     "DFEDTARU": {
       "label": "FF誘導目標 上限(%)",
       "value": 4.25,
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "prev": 4.25,
       "source": "FRED",
       "status": "ok"
@@ -991,7 +991,7 @@
     "DFEDTARL": {
       "label": "FF誘導目標 下限(%)",
       "value": 4.0,
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "prev": 4.0,
       "source": "FRED",
       "status": "ok"
