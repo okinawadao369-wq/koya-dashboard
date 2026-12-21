@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T05:39:11.279375Z",
+  "updated": "2026-12-21T15:18:15.683471Z",
   "series": {
     "DEXJPUS": [
       {
@@ -642,7 +642,7 @@
     "VIX": [
       {
         "date": "2026-12-21",
-        "value": 17.39
+        "value": 17.73
       },
       {
         "date": "2026-12-20",
@@ -700,7 +700,7 @@
     "SP500": [
       {
         "date": "2026-12-21",
-        "value": 7301.33
+        "value": 7342.33
       },
       {
         "date": "2026-12-20",
@@ -757,6 +757,22 @@
     ]
   },
   "latest": {
+    "DEXJPUS": 161.74,
+    "FEDFUNDS": 3.88,
+    "UNRATE": 4.0,
+    "CPIAUCSL": 337.196,
+    "CPIFABSL": 350.498,
+    "AHETPI": 32.86,
+    "DGS10": 4.99,
+    "T10YIE": 2.14,
+    "UMCSENT": 51.5,
+    "GS2": 4.68,
+    "DCOILWTICO": 81.76,
+    "VIX": 17.73,
+    "SP500": 7342.33,
+    "DEXJPUS_source": "Yahoo Finance RT 2026-12-22 00:17 JST"
+  },
+  "prev_latest": {
     "DEXJPUS": 161.84,
     "FEDFUNDS": 3.88,
     "UNRATE": 4.0,
@@ -772,24 +788,8 @@
     "SP500": 7301.33,
     "DEXJPUS_source": "Yahoo Finance RT 2026-12-21 14:38 JST"
   },
-  "prev_latest": {
-    "DEXJPUS": 161.78,
-    "FEDFUNDS": 3.88,
-    "UNRATE": 4.0,
-    "CPIAUCSL": 337.196,
-    "CPIFABSL": 350.498,
-    "AHETPI": 32.86,
-    "DGS10": 4.99,
-    "T10YIE": 2.14,
-    "UMCSENT": 51.5,
-    "GS2": 4.68,
-    "DCOILWTICO": 80.69,
-    "VIX": 17.39,
-    "SP500": 7301.33,
-    "DEXJPUS_source": "Yahoo Finance RT 2026-12-21 06:36 JST"
-  },
   "deltas": {
-    "DEXJPUS": 0.06,
+    "DEXJPUS": -0.1,
     "FEDFUNDS": null,
     "UNRATE": null,
     "CPIAUCSL": null,
@@ -799,9 +799,9 @@
     "T10YIE": null,
     "UMCSENT": null,
     "GS2": null,
-    "DCOILWTICO": 0.57,
-    "VIX": null,
-    "SP500": null
+    "DCOILWTICO": 0.5,
+    "VIX": 0.34,
+    "SP500": 41.0
   },
   "alerts": {
     "DEXJPUS": "green",
@@ -836,8 +836,8 @@
   "koya_score": 76.9,
   "koya_signal": "GO",
   "spread_dgs10_gs2": "+0.310%",
-  "vix_note": "VIX=17.39 正常範囲",
-  "sp500_note": "S&P500=7301.33",
+  "vix_note": "VIX=17.73 正常範囲",
+  "sp500_note": "S&P500=7342.33",
   "fx_intervention_alert": null,
   "contributions": [],
   "anomaly_flags": [],
@@ -850,22 +850,22 @@
     },
     {
       "level": "green",
-      "indicator": "USD/JPY ¥161.840",
+      "indicator": "USD/JPY ¥161.740",
       "message": "軍属購買力MAX水準。高単価メニュー投入好機。"
     },
     {
       "level": "yellow",
-      "indicator": "VIX恐怖指数 17.39",
+      "indicator": "VIX恐怖指数 17.73",
       "message": "通常範囲内。市場安定・購買行動平常通り。"
     },
     {
       "level": "yellow",
-      "indicator": "S&P500 7,301",
+      "indicator": "S&P500 7,342",
       "message": "良好水準。本国資産効果継続。"
     },
     {
       "level": "yellow",
-      "indicator": "WTI原油 $81.26",
+      "indicator": "WTI原油 $81.76",
       "message": "やや高め。生活費上昇分を価格説明に活用。"
     },
     {
@@ -983,7 +983,7 @@
     "DFEDTARU": {
       "label": "FF誘導目標 上限(%)",
       "value": 4.25,
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "prev": 4.25,
       "source": "FRED",
       "status": "ok"
@@ -991,7 +991,7 @@
     "DFEDTARL": {
       "label": "FF誘導目標 下限(%)",
       "value": 4.0,
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "prev": 4.0,
       "source": "FRED",
       "status": "ok"
