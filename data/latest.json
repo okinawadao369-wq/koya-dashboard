@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T22:40:31.713572Z",
+  "updated": "2026-12-22T06:43:51.789720Z",
   "series": {
     "DEXJPUS": [
       {
@@ -641,6 +641,10 @@
     ],
     "VIX": [
       {
+        "date": "2026-12-22",
+        "value": 17.0
+      },
+      {
         "date": "2026-12-21",
         "value": 17.0
       },
@@ -691,13 +695,13 @@
       {
         "date": "2026-12-09",
         "value": 22.14
-      },
-      {
-        "date": "2026-12-08",
-        "value": 21.9
       }
     ],
     "SP500": [
+      {
+        "date": "2026-12-22",
+        "value": 7349.16
+      },
       {
         "date": "2026-12-21",
         "value": 7349.16
@@ -749,14 +753,26 @@
       {
         "date": "2026-12-09",
         "value": 7245.72
-      },
-      {
-        "date": "2026-12-08",
-        "value": 7245.18
       }
     ]
   },
   "latest": {
+    "DEXJPUS": 161.62,
+    "FEDFUNDS": 3.88,
+    "UNRATE": 4.0,
+    "CPIAUCSL": 337.196,
+    "CPIFABSL": 350.498,
+    "AHETPI": 32.86,
+    "DGS10": 4.98,
+    "T10YIE": 2.15,
+    "UMCSENT": 51.5,
+    "GS2": 4.68,
+    "DCOILWTICO": 81.4,
+    "VIX": 17.0,
+    "SP500": 7349.16,
+    "DEXJPUS_source": "Yahoo Finance RT 2026-12-22 15:43 JST"
+  },
+  "prev_latest": {
     "DEXJPUS": 161.59,
     "FEDFUNDS": 3.88,
     "UNRATE": 4.0,
@@ -772,36 +788,20 @@
     "SP500": 7349.16,
     "DEXJPUS_source": "Yahoo Finance RT 2026-12-22 07:40 JST"
   },
-  "prev_latest": {
-    "DEXJPUS": 161.74,
-    "FEDFUNDS": 3.88,
-    "UNRATE": 4.0,
-    "CPIAUCSL": 337.196,
-    "CPIFABSL": 350.498,
-    "AHETPI": 32.86,
-    "DGS10": 4.99,
-    "T10YIE": 2.14,
-    "UMCSENT": 51.5,
-    "GS2": 4.68,
-    "DCOILWTICO": 81.76,
-    "VIX": 17.73,
-    "SP500": 7342.33,
-    "DEXJPUS_source": "Yahoo Finance RT 2026-12-22 00:17 JST"
-  },
   "deltas": {
-    "DEXJPUS": -0.15,
+    "DEXJPUS": 0.03,
     "FEDFUNDS": null,
     "UNRATE": null,
     "CPIAUCSL": null,
     "CPIFABSL": null,
     "AHETPI": null,
-    "DGS10": -0.01,
-    "T10YIE": 0.01,
+    "DGS10": null,
+    "T10YIE": null,
     "UMCSENT": null,
     "GS2": null,
-    "DCOILWTICO": 0.05,
-    "VIX": -0.73,
-    "SP500": 6.83
+    "DCOILWTICO": -0.41,
+    "VIX": null,
+    "SP500": null
   },
   "alerts": {
     "DEXJPUS": "green",
@@ -850,7 +850,7 @@
     },
     {
       "level": "green",
-      "indicator": "USD/JPY ¥161.590",
+      "indicator": "USD/JPY ¥161.620",
       "message": "軍属購買力MAX水準。高単価メニュー投入好機。"
     },
     {
@@ -865,7 +865,7 @@
     },
     {
       "level": "yellow",
-      "indicator": "WTI原油 $81.81",
+      "indicator": "WTI原油 $81.40",
       "message": "やや高め。生活費上昇分を価格説明に活用。"
     },
     {
