@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T01:20:28.589491Z",
+  "updated": "2026-12-25T10:30:26.566005Z",
   "series": {
     "DEXJPUS": [
       {
@@ -757,6 +757,22 @@
     ]
   },
   "latest": {
+    "DEXJPUS": 161.8,
+    "FEDFUNDS": 3.88,
+    "UNRATE": 4.0,
+    "CPIAUCSL": 337.196,
+    "CPIFABSL": 350.498,
+    "AHETPI": 32.86,
+    "DGS10": 5.02,
+    "T10YIE": 2.17,
+    "UMCSENT": 51.5,
+    "GS2": 4.68,
+    "DCOILWTICO": 80.93,
+    "VIX": 14.82,
+    "SP500": 7430.93,
+    "DEXJPUS_source": "Yahoo Finance RT 2026-12-25 19:29 JST"
+  },
+  "prev_latest": {
     "DEXJPUS": 161.91,
     "FEDFUNDS": 3.88,
     "UNRATE": 4.0,
@@ -772,24 +788,8 @@
     "SP500": 7430.93,
     "DEXJPUS_source": "Yahoo Finance RT 2026-12-25 10:20 JST"
   },
-  "prev_latest": {
-    "DEXJPUS": 161.87,
-    "FEDFUNDS": 3.88,
-    "UNRATE": 4.0,
-    "CPIAUCSL": 337.196,
-    "CPIFABSL": 350.498,
-    "AHETPI": 32.86,
-    "DGS10": 5.02,
-    "T10YIE": 2.17,
-    "UMCSENT": 51.5,
-    "GS2": 4.68,
-    "DCOILWTICO": 80.93,
-    "VIX": 14.82,
-    "SP500": 7430.93,
-    "DEXJPUS_source": "Yahoo Finance RT 2026-12-25 03:43 JST"
-  },
   "deltas": {
-    "DEXJPUS": 0.04,
+    "DEXJPUS": -0.11,
     "FEDFUNDS": null,
     "UNRATE": null,
     "CPIAUCSL": null,
@@ -850,7 +850,7 @@
     },
     {
       "level": "green",
-      "indicator": "USD/JPY ¥161.910",
+      "indicator": "USD/JPY ¥161.800",
       "message": "軍属購買力MAX水準。高単価メニュー投入好機。"
     },
     {
