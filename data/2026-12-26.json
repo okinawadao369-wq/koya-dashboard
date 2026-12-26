@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T17:41:13.061809Z",
+  "updated": "2026-12-26T21:49:10.675379Z",
   "series": {
     "DEXJPUS": [
       {
@@ -767,10 +767,10 @@
     "T10YIE": 2.17,
     "UMCSENT": 51.5,
     "GS2": 4.68,
-    "DCOILWTICO": 80.93,
+    "DCOILWTICO": 80.63,
     "VIX": 14.82,
     "SP500": 7430.93,
-    "DEXJPUS_source": "Yahoo Finance RT 2026-12-27 02:40 JST"
+    "DEXJPUS_source": "Yahoo Finance RT 2026-12-27 06:48 JST"
   },
   "prev_latest": {
     "DEXJPUS": 161.8,
@@ -786,7 +786,7 @@
     "DCOILWTICO": 80.93,
     "VIX": 14.82,
     "SP500": 7430.93,
-    "DEXJPUS_source": "Yahoo Finance RT 2026-12-26 18:56 JST"
+    "DEXJPUS_source": "Yahoo Finance RT 2026-12-27 02:40 JST"
   },
   "deltas": {
     "DEXJPUS": null,
@@ -799,7 +799,7 @@
     "T10YIE": null,
     "UMCSENT": null,
     "GS2": null,
-    "DCOILWTICO": null,
+    "DCOILWTICO": -0.3,
     "VIX": null,
     "SP500": null
   },
@@ -865,7 +865,7 @@
     },
     {
       "level": "yellow",
-      "indicator": "WTI原油 $80.93",
+      "indicator": "WTI原油 $80.63",
       "message": "やや高め。生活費上昇分を価格説明に活用。"
     },
     {
