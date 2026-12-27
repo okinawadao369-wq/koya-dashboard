@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T21:49:10.675379Z",
+  "updated": "2026-12-27T05:43:59.957902Z",
   "series": {
     "DEXJPUS": [
       {
@@ -641,6 +641,10 @@
     ],
     "VIX": [
       {
+        "date": "2026-12-27",
+        "value": 14.82
+      },
+      {
         "date": "2026-12-26",
         "value": 14.82
       },
@@ -691,13 +695,13 @@
       {
         "date": "2026-12-14",
         "value": 23.48
-      },
-      {
-        "date": "2026-12-13",
-        "value": 23.25
       }
     ],
     "SP500": [
+      {
+        "date": "2026-12-27",
+        "value": 7430.93
+      },
       {
         "date": "2026-12-26",
         "value": 7430.93
@@ -749,10 +753,6 @@
       {
         "date": "2026-12-14",
         "value": 7066.17
-      },
-      {
-        "date": "2026-12-13",
-        "value": 7066.17
       }
     ]
   },
@@ -770,7 +770,7 @@
     "DCOILWTICO": 80.63,
     "VIX": 14.82,
     "SP500": 7430.93,
-    "DEXJPUS_source": "Yahoo Finance RT 2026-12-27 06:48 JST"
+    "DEXJPUS_source": "Yahoo Finance RT 2026-12-27 14:43 JST"
   },
   "prev_latest": {
     "DEXJPUS": 161.8,
@@ -783,10 +783,10 @@
     "T10YIE": 2.17,
     "UMCSENT": 51.5,
     "GS2": 4.68,
-    "DCOILWTICO": 80.93,
+    "DCOILWTICO": 80.63,
     "VIX": 14.82,
     "SP500": 7430.93,
-    "DEXJPUS_source": "Yahoo Finance RT 2026-12-27 02:40 JST"
+    "DEXJPUS_source": "Yahoo Finance RT 2026-12-27 06:48 JST"
   },
   "deltas": {
     "DEXJPUS": null,
@@ -799,7 +799,7 @@
     "T10YIE": null,
     "UMCSENT": null,
     "GS2": null,
-    "DCOILWTICO": -0.3,
+    "DCOILWTICO": null,
     "VIX": null,
     "SP500": null
   },
