@@ -882,7 +882,7 @@ GBPI = プレゼンス安心指数 × 0.6 + (100 − 緩和後ストレス) × 0
     </div>
 
     <div class="box">
-      <div class="box-title">米国単価補正が大きい業種 <span class="badge">FRED時給・CPI補正</span></div>
+      <div class="box-title">米国単価補正が大きい業種 <span class="badge">固定値・自動更新なし（現在のCPIとは連動しない）</span></div>
       <div class="tbl-wrap"><table class="tbl">
         <thead><tr><th>業種</th><th>米国時給影響度</th><th>CPI補正率</th><th>補正後単価変化</th><th>FTCへの影響</th></tr></thead>
         <tbody>
@@ -2329,7 +2329,7 @@ function updateSig(){
       var icon=t.level==='red'?'🔴':(t.level==='yellow'?'🟡':'🟢');
       var st=t.level==='red'?'警戒':(t.level==='yellow'?'注意':'良好');
       var ind=String(t.indicator||'');
-      if(ind.indexOf('koya総合スコア')===0){ var mm=ind.match(/(\d+)\/100/); ind='市場環境スコア '+(mm?mm[1]+'/100':''); }
+      if(ind.indexOf('koya総合スコア')===0){ var mm=ind.match(/(\d+)\/100/); ind='市場環境スコア '+(typeof S.koyaScore==='number'?Math.round(S.koyaScore)+'/100':(mm?mm[1]+'/100':'')); }
       return '<div style="padding:.4rem 0;border-bottom:1px solid var(--border);font-size:.78rem;line-height:1.5">'+icon+' <strong style="color:var(--text)">'+ind+'</strong> <span style="color:var(--muted)">'+st+'</span></div>';
     }).join('')+'<div style="padding:.4rem 0;font-size:.72rem;color:var(--muted)">行動の指示は上の「今週の経営判断」を参照。</div>';
   }
@@ -2341,6 +2341,22 @@ function geoImpactPct(){
   var gW={forward:0.30,defense:0.20,taiwan:0.20,first:0.15,okinawa:0.10,usstress:-0.03,rebase:-0.02};
   var w=0; GEO.forEach(function(g){ if(gW[g.key]!==undefined) w+=g.val*gW[g.key]; });
   return Math.max(0,w/100*10);
+}
+
+// [2026-12-27] daily_snapshot.csv から平日のWTI先物の直近14件を返す（列: 0=日付, 10=WTI）。失敗時は空配列。
+var _wtiHistPromise=null;
+function getWtiHistory(){
+  if(_wtiHistPromise) return _wtiHistPromise;
+  _wtiHistPromise=fetch('data/daily_snapshot.csv?t='+Date.now()).then(function(r){
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    return r.text();
+  }).then(function(t){
+    return t.split(/\r?\n/).map(function(l){ var c=l.split(','); return {date:c[0],value:parseFloat(c[10])}; }).filter(function(p){
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(p.date)||!(p.value>0)) return false;
+      var w=new Date(p.date+'T00:00:00Z').getUTCDay(); return w!==0&&w!==6;
+    }).slice(-14);
+  }).catch(function(e){ console.warn('[koya] daily_snapshot.csv取得に失敗:',e); _wtiHistPromise=null; return []; });
+  return _wtiHistPromise;
 }
 
 function updateOverviewCards(){
@@ -2362,21 +2378,17 @@ function updateOverviewCards(){
   if(wtiEl) wtiEl.innerHTML=wtiVal!==null?'$'+wtiVal.toFixed(2)+'/bbl'+staleTag():NA_TXT;
   var wtiNoteEl=document.getElementById('ov-wti-note');
   if(wtiNoteEl){
-    // [R-10] 固定基準値(79.2)との比較で「前月比」と偽っていた。fred-data.jsonの系列の最古点との実変化率を表示する。
-    var wtiSer=(_dataJsonCache&&_dataJsonCache.series&&_dataJsonCache.series['DCOILWTICO'])||[];
-    wtiSer=wtiSer.slice().sort(function(x,y){return x.date<y.date?-1:1;});
-    if(wtiSer.length<2){
-      wtiNoteEl.textContent='比較データなし';
-    } else {
-      // [2026-10-16修正] 最古点1点を基準にすると外れ値(FRED 2026-09-25=85.23)で+12.8%と過大表示された。
-      // 系列全体の中央値を基準にして外れ値の影響を避ける。
-      var _wv=wtiSer.map(function(p){return p.value;}).sort(function(a,b){return a-b;});
+    // [2026-12-27] 現在値はYahooの先物、FRED系列は現物で、日によって数ドルずれる。
+    // 混ぜて比べると見かけの変動が出るため、同じ先物を毎日記録した daily_snapshot.csv の中央値と比べる。
+    getWtiHistory().then(function(h){
+      if(wtiVal===null||h.length<5){ wtiNoteEl.textContent='比較データなし'; wtiNoteEl.style.color=''; return; }
+      var _wv=h.map(function(p){return p.value;}).sort(function(a,b){return a-b;});
       var wtiRef=(_wv.length%2)?_wv[(_wv.length-1)/2]:(_wv[_wv.length/2-1]+_wv[_wv.length/2])/2;
       var wtiChgPct=((wtiVal-wtiRef)/wtiRef*100);
-      var wtiSpan=wtiSer[0].date.slice(5)+'〜'+wtiSer[wtiSer.length-1].date.slice(5);
-      wtiNoteEl.textContent=(wtiChgPct>=0?'+':'')+wtiChgPct.toFixed(1)+'% 対直近'+wtiSer.length+'営業日の中央値('+wtiSpan+') → 米国インフレ'+(wtiChgPct>=3?'↑↑':wtiChgPct>=0?'↑':'↓');
-      wtiNoteEl.style.color=wtiChgPct>=5?'#E8A000':wtiChgPct>=0?'#B8800A':'#4CAF50';
-    }
+      var arrow=wtiChgPct>=3?'↑↑':wtiChgPct>=1?'↑':wtiChgPct<=-1?'↓':'→';
+      wtiNoteEl.textContent=(wtiChgPct>=0?'+':'')+wtiChgPct.toFixed(1)+'% 対直近'+h.length+'平日の中央値(先物・'+h[0].date.slice(5)+'〜'+h[h.length-1].date.slice(5)+') → 米国インフレ'+arrow;
+      wtiNoteEl.style.color=wtiChgPct>=5?'#E8A000':wtiChgPct>=1?'#B8800A':'#4CAF50';
+    });
   }
   // FTO価格インデックス（4D基本¥20,000のドル換算 vs 米国アンカー）
   var fxLive=S.fredVals['DEXJPUS']||S.fx||null;
