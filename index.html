@@ -899,7 +899,7 @@ GBPI = プレゼンス安心指数 × 0.6 + (100 − 緩和後ストレス) × 0
   <!-- ── TAB 6: FRED経済データ ── -->
   <div id="tab-fred" class="tab-panel">
     <div class="sec-title">FRED経済データ</div>
-    <div class="sec-sub">Federal Reserve Economic Data — 13系列自動取得（GitHub Actionsで日次更新・fred-data.json）</div>
+    <div class="sec-sub">Federal Reserve Economic Data — 13系列自動取得（GitHub Actionsで約3時間ごとに更新・fred-data.json）</div>
 
     <div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">
       <div class="card"><div class="c-lbl">FRED Live</div><div class="c-val" id="fred-live-count">—/13</div><div class="c-sub">取得成功系列数</div></div>
@@ -938,7 +938,7 @@ GBPI = プレゼンス安心指数 × 0.6 + (100 − 緩和後ストレス) × 0
     </div>
 
     <div class="note">
-      本ダッシュボードはリポジトリ内のfred-data.json（Same-Origin）経由でFREDデータを取得します。CORSプロキシ不要の安定アーキテクチャです。データはGitHub Actionsにより1日2回更新されますが、実行は数時間遅れることがあります。各系列の観測日は表の「観測日」列を参照してください。
+      本ダッシュボードはリポジトリ内のfred-data.json（Same-Origin）経由でFREDデータを取得します。CORSプロキシ不要の安定アーキテクチャです。データはGitHub Actionsにより約3時間ごとに更新されますが、実行は数時間遅れることがあります。各系列の観測日は表の「観測日」列を参照してください。
     </div>
   </div>
 
@@ -2423,10 +2423,10 @@ function updateOverviewCards(){
   // fxH末尾2点の差分を使う。その場合はラベルを「(前日比)」ではなく
   // 「(ライブ－FRED終値MM/DD)」のように比較対象と日付を明示し、
   // 画面の数字とJSONのdeltasが矛盾しないようにする。
-  var fxDelta=null, fxDeltaLabel='(前日比)';
+  var fxDelta=null, fxDeltaLabel='(前回取得比)';
   if(S.deltas && typeof S.deltas['DEXJPUS']==='number'){
     fxDelta=S.deltas['DEXJPUS'];
-    fxDeltaLabel='(前日比)';
+    fxDeltaLabel='(前回取得比)';
   } else if(S.fxH.length>=2){
     var sorted2=S.fxH.slice().sort(function(a,b){return a.date<b.date?-1:1;});
     var prevPt2=sorted2[sorted2.length-2], curPt2=sorted2[sorted2.length-1];
@@ -2717,7 +2717,8 @@ function runSim(){
   var ahe=S.ahe||32.23; var cpi=S.cpi||3.5;
 
   // CPI補正（全計算に適用）
-  var cpiAdj=1+cpi/100;
+  // [2026-12-28] 他タブ（studioGap・業種表・羅針盤）と同じCPI心理補正（半分）に統一。旧式は全額補正で、同じ¥20,000が39%割安と約40%割安に割れていた
+  var cpiAdj=1+cpi/100*0.5;
   // [2026-11-30] 地政学係数は画面表示と同じ計算式（geoImpactPct）から毎回求める（旧: 1.075固定で月次のGEO見直しが反映されなかった）
   var geoFactor=1+geoImpactPct()/100;
   var recLow =Math.round(bt.usLow *fx*0.60*geoFactor*cpiAdj);
@@ -3565,7 +3566,8 @@ document.getElementById('ref-btn').addEventListener('click',loadFresh);
     // （ユーザー確認済み・2026-08-27）。外部依存ゼロを優先する。
     // キャッシュ使用時もfred-data.jsonを非同期フェッチしてkoyaスコアを即時更新
     getDataJson().then(function(dj){
-      if(!dj) return;
+      // [2026-12-28] キャッシュ表示中に再取得が失敗したら、LIVEのまま沈黙せず前回値+時刻の表示に切り替える
+      if(!dj){ applyFailure(); return; }
       S.koyaScore=typeof dj.koya_score==='number'?dj.koya_score:null;
       S.koyaSignal=dj.koya_signal||null;
       S.deltas=dj.deltas||{};
