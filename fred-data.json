@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T19:46:51.509927Z",
+  "updated": "2026-12-28T01:05:35.008076Z",
   "series": {
     "DEXJPUS": [
       {
@@ -641,6 +641,10 @@
     ],
     "VIX": [
       {
+        "date": "2026-12-28",
+        "value": 14.82
+      },
+      {
         "date": "2026-12-27",
         "value": 14.82
       },
@@ -691,13 +695,13 @@
       {
         "date": "2026-12-15",
         "value": 23.92
-      },
-      {
-        "date": "2026-12-14",
-        "value": 23.48
       }
     ],
     "SP500": [
+      {
+        "date": "2026-12-28",
+        "value": 7430.93
+      },
       {
         "date": "2026-12-27",
         "value": 7430.93
@@ -749,15 +753,11 @@
       {
         "date": "2026-12-15",
         "value": 6984.58
-      },
-      {
-        "date": "2026-12-14",
-        "value": 7066.17
       }
     ]
   },
   "latest": {
-    "DEXJPUS": 161.8,
+    "DEXJPUS": 161.96,
     "FEDFUNDS": 3.88,
     "UNRATE": 4.0,
     "CPIAUCSL": 337.196,
@@ -767,10 +767,10 @@
     "T10YIE": 2.17,
     "UMCSENT": 51.5,
     "GS2": 4.68,
-    "DCOILWTICO": 80.63,
+    "DCOILWTICO": 80.02,
     "VIX": 14.82,
     "SP500": 7430.93,
-    "DEXJPUS_source": "Yahoo Finance RT 2026-12-28 04:46 JST"
+    "DEXJPUS_source": "Yahoo Finance RT 2026-12-28 10:05 JST"
   },
   "prev_latest": {
     "DEXJPUS": 161.8,
@@ -786,10 +786,10 @@
     "DCOILWTICO": 80.63,
     "VIX": 14.82,
     "SP500": 7430.93,
-    "DEXJPUS_source": "Yahoo Finance RT 2026-12-27 22:15 JST"
+    "DEXJPUS_source": "Yahoo Finance RT 2026-12-28 04:46 JST"
   },
   "deltas": {
-    "DEXJPUS": null,
+    "DEXJPUS": 0.16,
     "FEDFUNDS": null,
     "UNRATE": null,
     "CPIAUCSL": null,
@@ -799,7 +799,7 @@
     "T10YIE": null,
     "UMCSENT": null,
     "GS2": null,
-    "DCOILWTICO": null,
+    "DCOILWTICO": -0.61,
     "VIX": null,
     "SP500": null
   },
@@ -850,7 +850,7 @@
     },
     {
       "level": "green",
-      "indicator": "USD/JPY ¥161.800",
+      "indicator": "USD/JPY ¥161.960",
       "message": "軍属購買力MAX水準。高単価メニュー投入好機。"
     },
     {
@@ -865,7 +865,7 @@
     },
     {
       "level": "yellow",
-      "indicator": "WTI原油 $80.63",
+      "indicator": "WTI原油 $80.02",
       "message": "やや高め。生活費上昇分を価格説明に活用。"
     },
     {
