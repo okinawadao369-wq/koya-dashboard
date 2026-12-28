@@ -235,6 +235,21 @@ for sid, _ in all_tracked:
         deltas[sid] = None
 
 
+# [2026-12-28] 急変アラート専用の「前営業日終値比」。deltas は前回取得（約3時間前）との差なので、
+# 数回に分けて進む変動を見逃し、一度出た警告も次の更新で消えていた。Yahooの前営業日終値と比べる。
+def _day_change(live, prev_close):
+    if live is None or prev_close is None:
+        return None
+    return round(live - prev_close, 2)
+
+
+day_changes = {
+    "DEXJPUS": _day_change(live_usdjpy, prev_usdjpy),
+    "SP500": _day_change(live_sp500, prev_sp500),
+}
+print(f"前営業日終値比: {day_changes}")
+
+
 def score_indicator(sid, value):
     if value is None:
         return 50
@@ -508,10 +523,10 @@ if fx:
     else:
         triggers.append({"level": "red", "indicator": f"USD/JPY ¥{fv:.3f}",
                          "message": "円高進行。付加価値訴求に集中。"})
-    d = deltas.get("DEXJPUS")
+    d = day_changes["DEXJPUS"]
     if d and abs(d) >= 0.8:
-        triggers.append({"level": "red", "indicator": "USD/JPY急変",
-                         "message": f"前日比{'+' if d > 0 else ''}{d:.2f}円の急変動。価格設定・予約に注意。"})
+        triggers.append({"level": "red", "indicator": f"USD/JPY急変（前営業日終値比{d:+.2f}円）",
+                         "message": f"前営業日終値比{d:+.2f}円の急変動。価格設定・予約に注意。"})
 
 if vix is not None:
     vv = float(vix)
@@ -530,18 +545,21 @@ if vix is not None:
 
 if sp is not None:
     sv500 = float(sp)
-    d_sp = deltas.get("SP500")
+    d_sp = day_changes["SP500"]
+    # 画面には indicator だけが出るため、変化幅と判定不可はここに入れる
+    sp_chg = f"前営業日比{d_sp:+.0f}pt" if d_sp is not None else "前営業日比 取得不可"
+    sp_ind = f"S&P500 {sv500:,.0f}（{sp_chg}）"
     if d_sp and d_sp <= -200:
-        triggers.append({"level": "red", "indicator": f"S&P500 {sv500:,.0f}",
+        triggers.append({"level": "red", "indicator": sp_ind,
                          "message": f"大幅下落({d_sp:+.0f}pt)。本国家族の資産効果消滅。消費慎重化リスク。"})
     elif d_sp and d_sp <= -100:
-        triggers.append({"level": "yellow", "indicator": f"S&P500 {sv500:,.0f}",
+        triggers.append({"level": "yellow", "indicator": sp_ind,
                          "message": f"下落傾向({d_sp:+.0f}pt)。本国消費マインドに影響可能性。"})
     elif sv500 > 7500:
-        triggers.append({"level": "green", "indicator": f"S&P500 {sv500:,.0f}",
+        triggers.append({"level": "green", "indicator": sp_ind,
                          "message": "高水準維持。本国資産効果継続。SOFA家族の消費余力↑。"})
     else:
-        triggers.append({"level": "yellow", "indicator": f"S&P500 {sv500:,.0f}",
+        triggers.append({"level": "yellow", "indicator": sp_ind,
                          "message": "良好水準。本国資産効果継続。"})
 
 if wti:
@@ -578,6 +596,7 @@ output = {
     "latest": current_latest,
     "prev_latest": prev_latest,
     "deltas": deltas,
+    "day_changes": day_changes,
     "alerts": alerts,
     "scores": scores,
     "koya_score": koya_score,
