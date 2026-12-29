@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T17:15:52.833223Z",
+  "updated": "2026-12-29T23:37:25.033728Z",
   "series": {
     "DEXJPUS": [
       {
@@ -351,6 +351,10 @@
     ],
     "DGS10": [
       {
+        "date": "2026-12-28",
+        "value": 5.04
+      },
+      {
         "date": "2026-12-24",
         "value": 5.04
       },
@@ -401,13 +405,13 @@
       {
         "date": "2026-12-08",
         "value": 5.01
-      },
-      {
-        "date": "2026-12-07",
-        "value": 5.01
       }
     ],
     "T10YIE": [
+      {
+        "date": "2026-12-29",
+        "value": 2.18
+      },
       {
         "date": "2026-12-28",
         "value": 2.17
@@ -459,10 +463,6 @@
       {
         "date": "2026-12-09",
         "value": 2.11
-      },
-      {
-        "date": "2026-12-08",
-        "value": 2.13
       }
     ],
     "UMCSENT": [
@@ -642,7 +642,7 @@
     "VIX": [
       {
         "date": "2026-12-29",
-        "value": 15.66
+        "value": 15.55
       },
       {
         "date": "2026-12-28",
@@ -700,7 +700,7 @@
     "SP500": [
       {
         "date": "2026-12-29",
-        "value": 7391.7
+        "value": 7393.4
       },
       {
         "date": "2026-12-28",
@@ -757,6 +757,22 @@
     ]
   },
   "latest": {
+    "DEXJPUS": 162.73,
+    "FEDFUNDS": 3.88,
+    "UNRATE": 4.0,
+    "CPIAUCSL": 337.196,
+    "CPIFABSL": 350.498,
+    "AHETPI": 32.86,
+    "DGS10": 5.04,
+    "T10YIE": 2.18,
+    "UMCSENT": 51.5,
+    "GS2": 4.68,
+    "DCOILWTICO": 78.69,
+    "VIX": 15.55,
+    "SP500": 7393.4,
+    "DEXJPUS_source": "Yahoo Finance RT 2026-12-30 08:36 JST"
+  },
+  "prev_latest": {
     "DEXJPUS": 162.7,
     "FEDFUNDS": 3.88,
     "UNRATE": 4.0,
@@ -772,40 +788,24 @@
     "SP500": 7391.7,
     "DEXJPUS_source": "Yahoo Finance RT 2026-12-30 02:15 JST"
   },
-  "prev_latest": {
-    "DEXJPUS": 162.72,
-    "FEDFUNDS": 3.88,
-    "UNRATE": 4.0,
-    "CPIAUCSL": 337.196,
-    "CPIFABSL": 350.498,
-    "AHETPI": 32.86,
-    "DGS10": 5.04,
-    "T10YIE": 2.17,
-    "UMCSENT": 51.5,
-    "GS2": 4.68,
-    "DCOILWTICO": 80.48,
-    "VIX": 15.43,
-    "SP500": 7418.97,
-    "DEXJPUS_source": "Yahoo Finance RT 2026-12-29 16:05 JST"
-  },
   "deltas": {
-    "DEXJPUS": -0.02,
+    "DEXJPUS": 0.03,
     "FEDFUNDS": null,
     "UNRATE": null,
     "CPIAUCSL": null,
     "CPIFABSL": null,
     "AHETPI": null,
     "DGS10": null,
-    "T10YIE": null,
+    "T10YIE": 0.01,
     "UMCSENT": null,
     "GS2": null,
-    "DCOILWTICO": -1.1,
-    "VIX": 0.23,
-    "SP500": -27.27
+    "DCOILWTICO": -0.69,
+    "VIX": -0.11,
+    "SP500": 1.7
   },
   "day_changes": {
-    "DEXJPUS": 0.03,
-    "SP500": -27.27
+    "DEXJPUS": 0.06,
+    "SP500": -25.57
   },
   "alerts": {
     "DEXJPUS": "green",
@@ -840,21 +840,11 @@
   "koya_score": 75.1,
   "koya_signal": "GO",
   "spread_dgs10_gs2": "+0.360%",
-  "vix_note": "VIX=15.66 正常範囲",
-  "sp500_note": "S&P500=7391.7",
+  "vix_note": "VIX=15.55 正常範囲",
+  "sp500_note": "S&P500=7393.4",
   "fx_intervention_alert": null,
-  "contributions": [
-    {
-      "indicator": "DCOILWTICO",
-      "score_before": 70,
-      "score_after": 85,
-      "koya_score_contribution": 1.95,
-      "contribution_pct": 100.0
-    }
-  ],
-  "anomaly_flags": [
-    "DCOILWTICO: 70→85pt (+15pt) 要確認"
-  ],
+  "contributions": [],
+  "anomaly_flags": [],
   "fallback_indicators": [],
   "decision_triggers": [
     {
@@ -863,28 +853,23 @@
       "message": "積極展開フェーズ。高単価・新メニュー投入に最適タイミング。"
     },
     {
-      "level": "yellow",
-      "indicator": "急変異常値フラグ",
-      "message": "DCOILWTICO: 70→85pt (+15pt) 要確認"
-    },
-    {
       "level": "red",
-      "indicator": "USD/JPY ¥162.700",
+      "indicator": "USD/JPY ¥162.730",
       "message": "BOJ介入リスク域。ドル建て明示検討。"
     },
     {
       "level": "yellow",
-      "indicator": "VIX恐怖指数 15.66",
+      "indicator": "VIX恐怖指数 15.55",
       "message": "通常範囲内。市場安定・購買行動平常通り。"
     },
     {
       "level": "yellow",
-      "indicator": "S&P500 7,392（前営業日比-27pt）",
+      "indicator": "S&P500 7,393（前営業日比-26pt）",
       "message": "良好水準。本国資産効果継続。"
     },
     {
       "level": "green",
-      "indicator": "WTI原油 $79.38",
+      "indicator": "WTI原油 $78.69",
       "message": "安定。可処分所得への圧力なし。"
     },
     {
@@ -993,9 +978,9 @@
     },
     "THREEFYTP10": {
       "label": "10年債タームプレミアム(Kim-Wright・%)",
-      "value": 0.8779,
-      "date": "2026-12-18",
-      "prev": 0.8689,
+      "value": 0.8966,
+      "date": "2026-12-24",
+      "prev": 0.8987,
       "source": "FRED",
       "status": "ok"
     },
