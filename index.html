@@ -1776,7 +1776,7 @@ sentimentAdj = 1 + (CPI前年比/100) × 0.5   ※体感インフレは公式CPI
 // ════════════════════════════════════════════════
 // CONSTANTS & DATA
 // ════════════════════════════════════════════════
-var CACHE_KEY = 'koya_v363';
+var CACHE_KEY = 'koya_v364';
 var CACHE_TTL = 4 * 60 * 60 * 1000;
 var SOFA = 47000; /* R-10 2026-09-05: 一次ソース2件が収束 — USNH沖縄公表の受給者数47,000（okinawa.tricare.mil/About-Us）と沖縄県基地対策課の最終公表値47,300（2011-06末、以降米側非提供）。旧値80,000は出典不明のため差し替え。詳細は『【KOYA】FTOターゲット層人口インテリジェンスDB 2026-09』を参照 */
 
@@ -3514,7 +3514,10 @@ function initMaternityTab() {
 // ════════════════════════════════════════════════
 // DATA LOAD
 // ════════════════════════════════════════════════
-function loadFresh(){
+// silent===true: 取得済みのfred-data.jsonから全数値を作り直す（読み込み画面・キャッシュ破棄・再取得なし）
+function loadFresh(silent){
+  silent=(silent===true); // クリック時はEventが渡るため厳密に比較
+  if(!silent){
   document.getElementById('lo').style.display='flex';
   try{localStorage.removeItem(CACHE_KEY);}catch(e){ console.warn('[koya][F16] localStorage.removeItem失敗:',e); }
   // [R-07/F16] メモリキャッシュ(_dataJsonCache)を明示的に破棄してから再取得する。
@@ -3522,6 +3525,7 @@ function loadFresh(){
   // 「取得失敗しているのに更新成功に見える」原因になっていた。
   _dataJsonCache=null; _dataJsonPromise=null;
   RD={overview:false,sim:false,geo:false,biz:false,mil:false,fred:false,housing:false,usReality:false};
+  }
   var series=['DEXJPUS','FEDFUNDS','UNRATE','CPIAUCSL','CPIFABSL','AHETPI','DGS10','T10YIE','UMCSENT','GS2','DCOILWTICO'];
   Promise.all([
     fredFetch('DEXJPUS',14),fredFetch('FEDFUNDS',12),
@@ -3577,6 +3581,7 @@ function loadFresh(){
     S.dataState='live'; S.staleLabel=null;
     try{ document.querySelectorAll('.fxna-note').forEach(function(e){e.style.display='none';}); }catch(e){}
     cacheSet(data); applyData(data,false); lastGoodSave(data); if(!RD.overview) renderOverview();
+    if(silent){ if(RD.usReality) renderUSReality(); if(RD.compass) renderFtoLadder(); }
     // [R-08/F25] corsproxy.io経由のクライアント側Yahoo Financeライブ上書きは撤去した
     // （ユーザー確認済み・2026-08-27）。外部依存ゼロを優先する。USD/JPYは
     // fred-data.jsonのlatest.DEXJPUS（koya-dashboard-fred-updateタスクが
@@ -3600,17 +3605,9 @@ document.getElementById('ref-btn').addEventListener('click',loadFresh);
     getDataJson().then(function(dj){
       // [2026-12-28] キャッシュ表示中に再取得が失敗したら、LIVEのまま沈黙せず前回値+時刻の表示に切り替える
       if(!dj){ applyFailure(); return; }
-      S.koyaScore=typeof dj.koya_score==='number'?dj.koya_score:null;
-      S.koyaSignal=dj.koya_signal||null;
-      S.deltas=dj.deltas||{};
-      S.alerts=dj.alerts||{};
-      S.triggers=dj.decision_triggers||[];
-      if(S.koyaSignal) S.signal=S.koyaSignal;
-      updateSig();
-      // [R-07/F18] S.deltas確定後にov-fxchg等のカードを再描画する。
-      // 修正前はここでS.deltasを更新してもカードが再描画されず、
-      // 画面には(fxH二点差分などの)古い値が残り続けていた。
-      updateOverviewCards();
+      // [2026-12-31] スコアだけでなく全数値を最新のJSONで作り直す。修正前は再訪時(4時間以内)に
+      // 為替などが古いキャッシュのまま残り、消費者信頼感もUMich確報ではなくFREDの1か月前の値になっていた
+      loadFresh(true);
     });
     return;
   }
