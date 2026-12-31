@@ -658,7 +658,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
         <div class="formula-box">【価格心理インパクト算出式】
 gImpact(%) = max(0, Σ(指数値 × 重み) / 100 × 10)
 重み: forward=0.30, defense=0.20, taiwan=0.20, first=0.15, okinawa=0.10, usstress=-0.03, rebase=-0.02
-推奨価格帯への上乗せ = gImpact × 0.28
+参考値 = gImpact × 0.28（シミュレーターの推奨価格帯は gImpact をそのまま使う）
 
 ※画面上の「GDELT記事分類（○○件・リスク語○○件等）」は、アナリストが7指数を
 月次で手動更新する際に参照した報道・統計の背景情報であり、リアルタイムの自動NLP
@@ -756,7 +756,7 @@ GBPI = プレゼンス安心指数 × 0.6 + (100 − 緩和後ストレス) × 0
         <b>ダッシュボードへの反映：</b>
         ・<b>台湾・東アジア緊張（80）</b>：危機連絡の枠組みづくりは短期の偶発衝突リスクを下げる方向。ただし台湾の扱いは何も合意されず、11〜12月の演習期は続くため、値は据え置き（下げるなら77程度を経営判断で検討）。
         ・<b>第一列島線（85）・米軍前方展開（92）</b>：宣言に米軍の配置や同盟に関する項目はなく、NDAA・PDIの流れも不変。据え置き。
-        ・<b>米国インフレ経路</b>：精製品の増産合意が実行されれば、軽油（現在 約$5.9/gal、警戒の基準$5超）の下押し要因。実行は未確認（未立証D）なので、中東アラートの判定は軽油の実測値で確認する。
+        ・<b>米国インフレ経路</b>：精製品の増産合意が実行されれば、軽油（現在 <span class="lv-diesel">—</span>、警戒の基準$5以上）の下押し要因。実行は未確認（未立証D）なので、中東アラートの判定は軽油の実測値で確認する。
         ・<b>FTOへの含意</b>：ターゲット層（在沖SOFA人口）に直接の増減要因はない。日米同盟の揺らぎが話題になる局面では「本国の家族と共有できる記念」の訴求は変えず、価格は据え置き。
         <br><span style="font-size:10px">出典：<a href="https://www.whitehouse.gov/briefings-statements/2026/11/u-s-russia-china-heads-of-state-declaration-toward-peace/" target="_blank" rel="noopener">White House 宣言全文（2026-11-19）</a>／<a href="https://www.fmprc.gov.cn/eng/xw/zyxw/202611/t20261119_12063266.html" target="_blank" rel="noopener">中国外務省 発表</a>／<a href="https://www.japantimes.co.jp/news/2026/11/21/japan/us-china-russia-summits-japan-wary/" target="_blank" rel="noopener">Japan Times 2026-11-21</a>／<a href="https://www.jiji.com/jc/article?k=2026111901135&g=pol" target="_blank" rel="noopener">時事通信 2026-11-19</a>／<a href="https://foreignpolicy.com/2026/11/19/trump-xi-putin-trilateral-summit-shenzhen-apec/" target="_blank" rel="noopener">Foreign Policy 2026-11-19</a></span>
         </div>
@@ -803,7 +803,7 @@ GBPI = プレゼンス安心指数 × 0.6 + (100 − 緩和後ストレス) × 0
 
     <div class="box">
       <div class="box-title">業種別 米国単価→沖縄有効価格帯 <span class="badge" id="biz-count">21業種</span> <span class="verif-badge verif-est">未検証（推計モデル）</span></div>
-      <div class="src-note">データ源: 業種別に米国公開価格調査(thervo.com/busybook.co等)＋FRED CPI補正。「米国比割安率」列は米国中央値（CPI心理補正後）との比較で、羅針盤と同じ式。心理的価格帯25〜55%は競合仮説C。行名にマウスを置くと米国相場、沖縄相場セルに置くと沖縄（日本）相場の出典と確度が出る。沖縄相場は日本人向けの地元価格で、SOFA顧客は米国価格を基準に判断するため（二重アンカー）、FTO価格は沖縄相場より高くても米国比で割安なら受け入れられやすい。物価の伸び（前年同月比、2026年9月）は米国CPI 3.7%に対し、沖縄県 3.0%・那覇市 2.5%（県統計課、令和7年基準）、全国は10月2.3%（総務省）。沖縄の物価も上がっており、物価差だけで割安感が広がる局面ではない。割安感の主因は円安（USD/JPY 約158円）。実績成約データとの照合は未実施。FamilyTreeOki固定4業種（2Dエコー/4Dエコー記念/ベビーシッター/産後・新生児ケア）は2026年8月にWebSearchで米国相場を再確認済み（事実A・observed、取得日2026-08-31）。他業種は前回調査時点のまま（stale_observed）。2026-10-31時点でFTO価格はSTORES現行メニューに整合済み。</div>
+      <div class="src-note">データ源: 業種別に米国公開価格調査(thervo.com/busybook.co等)＋FRED CPI補正。「米国比割安率」列は米国中央値（CPI心理補正後）との比較で、羅針盤と同じ式。心理的価格帯25〜55%は競合仮説C。行名にマウスを置くと米国相場、沖縄相場セルに置くと沖縄（日本）相場の出典と確度が出る。沖縄相場は日本人向けの地元価格で、SOFA顧客は米国価格を基準に判断するため（二重アンカー）、FTO価格は沖縄相場より高くても米国比で割安なら受け入れられやすい。物価の伸び（前年同月比、2026年9月）は米国CPI 3.7%に対し、沖縄県 3.0%・那覇市 2.5%（県統計課、令和7年基準）、全国は10月2.3%（総務省）。沖縄の物価も上がっており、物価差だけで割安感が広がる局面ではない。割安感の主因は円安（USD/JPY <span class="lv-fx">—</span>）。実績成約データとの照合は未実施。FamilyTreeOki固定4業種（2Dエコー/4Dエコー記念/ベビーシッター/産後・新生児ケア）は2026年8月にWebSearchで米国相場を再確認済み（事実A・observed、取得日2026-08-31）。他業種は前回調査時点のまま（stale_observed）。2026-10-31時点でFTO価格はSTORES現行メニューに整合済み。</div>
       <div class="tbl-wrap"><table class="tbl">
         <thead>
           <tr>
@@ -1156,7 +1156,7 @@ GBPI = プレゼンス安心指数 × 0.6 + (100 − 緩和後ストレス) × 0
       <!-- バイブスリセッション分析 -->
       <div class="box" style="border:1px solid rgba(255,77,106,.25)">
         <div class="box-title" style="color:#FF4D6A">⚡ バイブスリセッション（Vibes Recession）</div>
-        <div style="font-size:.8rem;color:var(--muted);margin-bottom:.75rem">GDP成長中でも消費者心理が史上最低 — 2026年の最大経済パラドックス</div>
+        <div style="font-size:.8rem;color:var(--muted);margin-bottom:.75rem">GDPは成長しているのに消費者心理は低い水準にとどまる（現在値は下のバー）</div>
 
         <!-- 感情指数バー -->
         <div style="margin-bottom:.8rem">
@@ -1328,7 +1328,7 @@ sentimentAdj = 1 + (CPI前年比/100) × 0.5   ※体感インフレは公式CPI
 
   <!-- ツアーサイクル × 2026年タイムライン -->
   <div style="background:var(--card);border-radius:12px;padding:20px;margin-bottom:20px">
-    <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:14px">🔄 ツアーサイクル別 帰国コホート分析（2026年）</div>
+    <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:14px">🔄 ツアーサイクル別 帰国コホート分析（<span id="pcs-tour-year">—</span>年）</div>
     <div id="pcs-tour-grid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px"></div>
   </div>
 
@@ -1768,7 +1768,7 @@ sentimentAdj = 1 + (CPI前年比/100) × 0.5   ※体感インフレは公式CPI
 // ════════════════════════════════════════════════
 // CONSTANTS & DATA
 // ════════════════════════════════════════════════
-var CACHE_KEY = 'koya_v361';
+var CACHE_KEY = 'koya_v362';
 var CACHE_TTL = 4 * 60 * 60 * 1000;
 var SOFA = 47000; /* R-10 2026-09-05: 一次ソース2件が収束 — USNH沖縄公表の受給者数47,000（okinawa.tricare.mil/About-Us）と沖縄県基地対策課の最終公表値47,300（2011-06末、以降米側非提供）。旧値80,000は出典不明のため差し替え。詳細は『【KOYA】FTOターゲット層人口インテリジェンスDB 2026-09』を参照 */
 
@@ -2359,7 +2359,19 @@ function getWtiHistory(){
   return _wtiHistPromise;
 }
 
+// 説明文中の数字(.lv-*)を実データで埋める。取得できない場合は「取得不可」と出す
+function fillLiveText(){
+  var set=function(c,t){ document.querySelectorAll('.'+c).forEach(function(e){ e.textContent=t; }); };
+  var ok=S.dataState!=='none', fx=ok?(S.fredVals['DEXJPUS']||S.fx):null;
+  var g=ok&&_dataJsonCache&&_dataJsonCache.us_reality&&_dataJsonCache.us_reality.GASDESW;
+  set('lv-fx',fx?fx.toFixed(2)+'円':'取得不可');
+  set('lv-diesel',g&&typeof g.value==='number'?'$'+g.value.toFixed(2)+'/gal・'+g.date:'取得不可');
+  set('lv-ppusd',fx?'$'+Math.round(70000/fx):'取得不可');
+  set('lv-ppgap',fx?'米国比'+ftoGap(70000,'ft_med')+'%割安':'取得不可');
+}
+
 function updateOverviewCards(){
+  try{ fillLiveText(); }catch(e){ console.warn('[koya] fillLiveText:',e); }
   var fx=S.fredVals['DEXJPUS']||S.fx; var ff=S.fredVals['FEDFUNDS']||S.ff; var ur=S.fredVals['UNRATE']||S.ur;
   // [R-12/F33] 失敗中は直近の成功値＋時点、成功値が無ければ「—（取得不可）」。MOCK値は出さない
   if(fx===undefined) fx=null; if(ff===undefined) ff=null; if(ur===undefined) ur=null;
@@ -2858,7 +2870,7 @@ function renderGeo(){
   var _e4=document.getElementById('geo-total-risk'); if(_e4) _e4.textContent=gRisk;
   // 市場概況カード（ov-geo）も更新
   var _eG=document.getElementById('ov-geo'); if(_eG) _eG.textContent='+'+gImpact.toFixed(1)+'%';
-  var impHtml='<div class="impact-row"><span style="color:var(--muted)">推奨価格帯への上乗せ</span><span class="impact-val" style="color:var(--teal)">+'+gPremium.toFixed(1)+'%</span></div>'
+  var impHtml='<div class="impact-row"><span style="color:var(--muted)">参考: 総合インパクト×0.28（価格計算には未使用）</span><span class="impact-val" style="color:var(--teal)">+'+gPremium.toFixed(1)+'%</span></div>'
     +'<div class="impact-row"><span style="color:var(--muted)">購買市場温度への寄与</span><span class="impact-val" style="color:var(--gold)">+'+gMktTemp.toFixed(1)+'pt</span></div>'
     +'<div class="impact-row"><span style="color:var(--muted)">戦略需要への寄与</span><span class="impact-val" style="color:var(--blue)">+'+gStrat.toFixed(1)+'pt</span></div>'
     +'<div class="impact-row"><span style="color:var(--muted)">総合価格心理インパクト</span><span class="impact-val" style="color:var(--purple)">+'+gImpact.toFixed(1)+'%</span></div>';
@@ -3357,7 +3369,7 @@ document.querySelectorAll('.nav-item').forEach(function(n){
 // ════════════════════════════════════════════════
 function initMaternityTab() {
   var MAT_PRICES = [
-    {svc:'産後ケア 宿泊1泊 ★実売中', us:'$700〜1,400/泊 (中央値$1,050)', fto:'¥70,000/泊 ($449)', prm:'米国比57%割安', tc:'△ 宿泊は自費/授乳支援は対象', note:'宿泊+24h新生児ケア+食事。2026-09-17 初回利用開始'},
+    {svc:'産後ケア 宿泊1泊 ★実売中', us:'$700〜1,400/泊 (中央値$1,050)', fto:'¥70,000/泊 (<span class="lv-ppusd">—</span>)', prm:'<span class="lv-ppgap">—</span>', tc:'△ 宿泊は自費/授乳支援は対象', note:'宿泊+24h新生児ケア+食事。2026-09-17 初回利用開始'},
     {svc:'産後ドゥーラ / 産後ケア',      us:'$25〜80/時 (avg $35)',  fto:'¥8,000〜12,000/時', prm:'+30〜50%余地',  tc:'◎ デモ実施中', note:'TRICARE授乳デモ対象 / 最高需要'},
     {svc:'産後マッサージ 60分',           us:'$80〜165 (avg $95)',    fto:'¥10,000〜14,000',  prm:'+20〜40%余地',  tc:'△ 一部対象',   note:'プレナタル特化で差別化可'},
     {svc:'60分 Acu-Wellness コンボ ★新', us:'単体$75〜150 / コンボ$180〜260', fto:'¥15,800 (コンボ推奨)', prm:'+24%余地→¥19,800', tc:'× 非対象', note:'鍼灸×マッサージ×PEMF 2026新メニュー'},
@@ -3384,6 +3396,8 @@ function initMaternityTab() {
         '</tr>';
     }).join('');
   }
+
+  fillLiveText();
 
   // Timeline
   var tl = document.getElementById('mat-timeline');
@@ -3980,8 +3994,8 @@ function updateHousingAnalysis(){
   var rec=score>=80&&gapUsd>=0?'✅ 強推奨':score>=60?'⚠️ 条件付き':'❌ 非推奨';
   var cards=[
     {l:'住宅心理スコア',v:score+'点',c:scoreColor(score)},
-    {l:'OHA余力(USD)',v:(gapUsd>=0?'+':'')+'$'+gapUsd,c:gapUsd>=0?'var(--green)':'var(--red)'},
-    {l:'OHA余力(円)',v:(gapJpy>=0?'+':'')+' ¥'+Math.abs(gapJpy).toLocaleString(),c:gapJpy>=0?'var(--green)':'var(--red)'},
+    {l:'OHA余力(USD)',v:(gapUsd>=0?'+':'-')+'$'+Math.abs(gapUsd),c:gapUsd>=0?'var(--green)':'var(--red)'},
+    {l:'OHA余力(円)',v:(gapJpy>=0?'+':'-')+'¥'+Math.abs(gapJpy).toLocaleString(),c:gapJpy>=0?'var(--green)':'var(--red)'},
     {l:'消費余力ブースト',v:'×'+boost.toFixed(2),c:'var(--gold)'},
     {l:'面積適合スコア',v:hSizeFit(prop.sqm)+'点',c:scoreColor(hSizeFit(prop.sqm))},
     {l:'推奨評価',v:rec,c:score>=80&&gapUsd>=0?'var(--green)':score>=60?'var(--gold)':'var(--red)'}
@@ -4056,7 +4070,7 @@ function updateHousingAnalysis(){
       +'<span style="font-weight:700;font-size:.83rem">'+(isSelected?'▶ ':'')+p.label+'</span>'
       +'<span style="font-size:.85rem;font-weight:700;color:'+sc_c+'">'+sc+'点</span></div>'
       +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:.3rem;font-size:.75rem">'
-      +'<span style="color:var(--dim)">OHA余力</span><span style="color:'+(gap>=0?'var(--green)':'var(--red)')+'">'+(gap>=0?'+':'')+'$'+gap+'</span>'
+      +'<span style="color:var(--dim)">OHA余力</span><span style="color:'+(gap>=0?'var(--green)':'var(--red)')+'">'+(gap>=0?'+':'-')+'$'+Math.abs(gap)+'</span>'
       +'<span style="color:var(--dim)">家賃</span><span>¥'+p.rentJpy.toLocaleString()+'</span>'
       +'<span style="color:var(--dim)">面積</span><span>'+p.sqm+'㎡ ('+p.tsubo+'坪)</span>'
       +'<span style="color:var(--dim)">坪単価</span><span>¥'+p.perTsuboJpy.toLocaleString()+'</span>'
@@ -4083,7 +4097,7 @@ function generateHousingDiagnosis(rank,prop,score,gapUsd,gapJpy,boost,ri){
   else lines.push('🔴 <strong>心理スコア '+score+'点（要改善）</strong> — 住宅ストレスが外部消費を抑制する可能性。物件変更を検討。');
   if(gapUsd>=300) lines.push('💰 OHA余力 $'+gapUsd+'（¥'+Math.abs(gapJpy).toLocaleString()+'）は高水準。体験・記念型サービスへの積極支出が見込めます。');
   else if(gapUsd>=0) lines.push('💰 OHA余力 $'+gapUsd+'（¥'+Math.abs(gapJpy).toLocaleString()+'）あり。バランス型の支出パターン。');
-  else lines.push('⚠️ OHAが家賃を $'+Math.abs(gapUsd)+' 超過。自己負担発生で外部消費は抑制傾向。');
+  else lines.push('⚠️ 家賃がOHAを $'+Math.abs(gapUsd)+' 超過。自己負担発生で外部消費は抑制傾向。');
   var sfit=hSizeFit(prop.sqm);
   lines.push('🏠 面積適合 '+sfit+'点 ('+prop.sqm+'㎡ / 標準151㎡比'+(Math.round(prop.sqm/1.51))+'%)');
   lines.push('📈 <strong>消費余力ブースト: ×'+boost.toFixed(2)+'</strong> — 価格心理シミュレーターの購買スコアに連動。');
@@ -4247,7 +4261,9 @@ function renderPCS() {
   });
 
   // ── ツアーサイクル分析
-  var yr = now.getFullYear();
+  var _nextS = now.getMonth() >= 8; // 9〜12月は終わった夏ではなく次の夏を基準にする
+  var yr = now.getFullYear() + (_nextS ? 1 : 0), smr = _nextS ? '来夏' : '今夏';
+  var _ty = document.getElementById('pcs-tour-year'); if(_ty) _ty.textContent = yr;
   var tourGrid = document.getElementById('pcs-tour-grid');
   var cohorts = [
     {
@@ -4256,9 +4272,9 @@ function renderPCS() {
       icon: '🎖️',
       desc: '帯同家族（3年勤務）',
       items: [
-        { arrive: (yr-3) + '年6月着任', depart: yr + '年6月帰国', active: true, note: '← 今夏帰国（ピーク6〜8月）' },
-        { arrive: (yr-2) + '年6月着任', depart: (yr+1) + '年6月帰国', active: false, note: '来年夏に帰国予定' },
-        { arrive: (yr-1) + '年6月着任', depart: (yr+2) + '年6月帰国', active: false, note: '再来年夏に帰国予定' }
+        { arrive: (yr-3) + '年6月着任', depart: yr + '年6月帰国', active: true, note: '← ' + smr + '帰国（ピーク6〜8月）' },
+        { arrive: (yr-2) + '年6月着任', depart: (yr+1) + '年6月帰国', active: false, note: (yr+1) + '年夏に帰国予定' },
+        { arrive: (yr-1) + '年6月着任', depart: (yr+2) + '年6月帰国', active: false, note: (yr+2) + '年夏に帰国予定' }
       ]
     },
     {
@@ -4267,8 +4283,8 @@ function renderPCS() {
       icon: '🪖',
       desc: '単独→家族合流（2年）',
       items: [
-        { arrive: (yr-2) + '年6月着任', depart: yr + '年6月帰国', active: true, note: '← 今夏帰国（ピーク6〜8月）' },
-        { arrive: (yr-1) + '年6月着任', depart: (yr+1) + '年6月帰国', active: false, note: '来年夏に帰国予定' }
+        { arrive: (yr-2) + '年6月着任', depart: yr + '年6月帰国', active: true, note: '← ' + smr + '帰国（ピーク6〜8月）' },
+        { arrive: (yr-1) + '年6月着任', depart: (yr+1) + '年6月帰国', active: false, note: (yr+1) + '年夏に帰国予定' }
       ]
     },
     {
@@ -4302,8 +4318,8 @@ function renderPCS() {
     '<div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:12px">',
     '<div style="font-size:11px;font-weight:700;color:#ef4444;margin-bottom:8px">📌 夏（6〜8月）に帰国が集中する理由</div>',
     '<div style="font-size:11px;color:var(--text-secondary);line-height:1.8">',
-    '① <strong style="color:var(--text)">3年ツアー組（2023年6月着任）</strong>が今夏に帰国ピーク<br>',
-    '② <strong style="color:var(--text)">2年ツアー組（2024年6月着任）</strong>も今夏に帰国ピーク<br>',
+    '① <strong style="color:var(--text)">3年ツアー組（' + (yr-3) + '年6月着任）</strong>が' + smr + 'に帰国ピーク<br>',
+    '② <strong style="color:var(--text)">2年ツアー組（' + (yr-2) + '年6月着任）</strong>も' + smr + 'に帰国ピーク<br>',
     '③ DoDEA学校の学年終了（6月）に合わせ家族帰国<br>',
     '④ <strong style="color:#f59e0b">2コホートが同時帰国</strong> → 例年より多い感覚が正確',
     '</div></div>',
@@ -4458,7 +4474,7 @@ function renderUSReality(){
     var _od=function(id){ var s=_ser[id]; return (s&&s.length)?String(s.reduce(function(a,p){return p.date>a?p.date:a;},'')).slice(0,7):'--'; };
     var _ud=function(id){ return (_u[id]&&_u[id].date)?String(_u[id].date).slice(0,7):'--'; };
     var _nb=document.getElementById('ur-bottom-note');
-    if(_nb) _nb.textContent='データソース: FRED CPIAUCSL（観測 '+_od('CPIAUCSL')+'）／ 消費者信頼感 '+(S.umichDate?'University of Michigan 公式（'+S.umichDate.slice(0,7)+'）':'FRED UMCSENT（観測 '+_od('UMCSENT')+'）')+'／ カード延滞率 FRED DRCCLACBS（'+_ud('DRCCLACBS')+'）／ 実質GDP FRED（'+_ud('A191RL1Q225SBEA')+'）／ 家計総債務 NY Fed Household Debt Q2-2026（静的）／ 体感インフレ Reality Index（静的・推計）／ Harvard JCHS Rental Housing 2026（静的）／ UMass Amherst Shrinkflation Research 2026（静的）';
+    if(_nb) _nb.textContent='データソース: FRED CPIAUCSL（観測 '+_od('CPIAUCSL')+'）／ 消費者信頼感 '+(S.umichDate?'University of Michigan 公式（'+S.umichDate.slice(0,7)+'）':'FRED UMCSENT（観測 '+_od('UMCSENT')+'）')+'／ カード延滞率 FRED DRCCLACBS（'+_ud('DRCCLACBS')+'）／ 実質GDP FRED（'+_ud('A191RL1Q225SBEA')+'）／ 家計総債務 NY Fed Household Debt Q3-2026（静的）／ 体感インフレ Reality Index（静的・推計）／ Harvard JCHS Rental Housing 2026（静的）／ UMass Amherst Shrinkflation Research 2026（静的）';
   }catch(e){}
   renderSectorDiag();
   var gapKpi = document.getElementById('ur-cpi-gap');
@@ -4587,7 +4603,7 @@ function renderUSReality(){
       icon:'💡', title:'マーケティング訴求軸',
       status:'INSIGHT',
       color:'var(--gold)',
-      body:'「アメリカなら$400、ここでは¥35,000（$219）」の比較訴求が最も効果的。US体感物価が高いほどこの比較の説得力が増します。SNSではUS物価への不満が日常化中。'
+      body:'「アメリカなら$400、ここでは¥35,000（$'+Math.round(35000/fx)+'）」の比較訴求が最も効果的。US体感物価が高いほどこの比較の説得力が増します。SNSではUS物価への不満が日常化中。'
     },
     {
       icon:'🛡️', title:'SOFA家族の購買余力',
