@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T17:12:07.111372Z",
+  "updated": "2026-12-31T23:37:08.507994Z",
   "series": {
     "DEXJPUS": [
       {
@@ -351,6 +351,10 @@
     ],
     "DGS10": [
       {
+        "date": "2026-12-30",
+        "value": 5.06
+      },
+      {
         "date": "2026-12-29",
         "value": 5.07
       },
@@ -401,13 +405,13 @@
       {
         "date": "2026-12-10",
         "value": 4.93
-      },
-      {
-        "date": "2026-12-09",
-        "value": 4.92
       }
     ],
     "T10YIE": [
+      {
+        "date": "2026-12-31",
+        "value": 2.2
+      },
       {
         "date": "2026-12-30",
         "value": 2.16
@@ -459,10 +463,6 @@
       {
         "date": "2026-12-11",
         "value": 2.09
-      },
-      {
-        "date": "2026-12-10",
-        "value": 2.13
       }
     ],
     "UMCSENT": [
@@ -642,7 +642,7 @@
     "VIX": [
       {
         "date": "2026-12-31",
-        "value": 18.71
+        "value": 17.69
       },
       {
         "date": "2026-12-30",
@@ -700,7 +700,7 @@
     "SP500": [
       {
         "date": "2026-12-31",
-        "value": 7238.38
+        "value": 7265.61
       },
       {
         "date": "2026-12-30",
@@ -757,6 +757,22 @@
     ]
   },
   "latest": {
+    "DEXJPUS": 162.75,
+    "FEDFUNDS": 3.88,
+    "UNRATE": 4.0,
+    "CPIAUCSL": 337.196,
+    "CPIFABSL": 350.498,
+    "AHETPI": 32.86,
+    "DGS10": 5.06,
+    "T10YIE": 2.2,
+    "UMCSENT": 51.5,
+    "GS2": 4.68,
+    "DCOILWTICO": 80.64,
+    "VIX": 17.69,
+    "SP500": 7265.61,
+    "DEXJPUS_source": "Yahoo Finance RT 2027-01-01 08:36 JST"
+  },
+  "prev_latest": {
     "DEXJPUS": 162.88,
     "FEDFUNDS": 3.88,
     "UNRATE": 4.0,
@@ -772,40 +788,24 @@
     "SP500": 7238.38,
     "DEXJPUS_source": "Yahoo Finance RT 2027-01-01 02:11 JST"
   },
-  "prev_latest": {
-    "DEXJPUS": 162.38,
-    "FEDFUNDS": 3.88,
-    "UNRATE": 4.0,
-    "CPIAUCSL": 337.196,
-    "CPIFABSL": 350.498,
-    "AHETPI": 32.86,
-    "DGS10": 5.07,
-    "T10YIE": 2.16,
-    "UMCSENT": 51.5,
-    "GS2": 4.68,
-    "DCOILWTICO": 79.39,
-    "VIX": 16.82,
-    "SP500": 7331.44,
-    "DEXJPUS_source": "Yahoo Finance RT 2026-12-31 15:19 JST"
-  },
   "deltas": {
-    "DEXJPUS": 0.5,
+    "DEXJPUS": -0.13,
     "FEDFUNDS": null,
     "UNRATE": null,
     "CPIAUCSL": null,
     "CPIFABSL": null,
     "AHETPI": null,
-    "DGS10": null,
-    "T10YIE": null,
+    "DGS10": -0.01,
+    "T10YIE": 0.04,
     "UMCSENT": null,
     "GS2": null,
-    "DCOILWTICO": 1.77,
-    "VIX": 1.89,
-    "SP500": -93.06
+    "DCOILWTICO": -0.52,
+    "VIX": -1.02,
+    "SP500": 27.23
   },
   "day_changes": {
-    "DEXJPUS": 0.5,
-    "SP500": -93.06
+    "DEXJPUS": 0.37,
+    "SP500": -65.83
   },
   "alerts": {
     "DEXJPUS": "green",
@@ -839,22 +839,12 @@
   },
   "koya_score": 73.1,
   "koya_signal": "GO",
-  "spread_dgs10_gs2": "+0.390%",
-  "vix_note": "VIX=18.71 正常範囲",
-  "sp500_note": "S&P500=7238.38",
+  "spread_dgs10_gs2": "+0.380%",
+  "vix_note": "VIX=17.69 正常範囲",
+  "sp500_note": "S&P500=7265.61",
   "fx_intervention_alert": null,
-  "contributions": [
-    {
-      "indicator": "DCOILWTICO",
-      "score_before": 85,
-      "score_after": 70,
-      "koya_score_contribution": -1.95,
-      "contribution_pct": 100.0
-    }
-  ],
-  "anomaly_flags": [
-    "DCOILWTICO: 85→70pt (-15pt) 要確認"
-  ],
+  "contributions": [],
+  "anomaly_flags": [],
   "fallback_indicators": [],
   "decision_triggers": [
     {
@@ -863,28 +853,23 @@
       "message": "積極展開フェーズ。高単価・新メニュー投入に最適タイミング。"
     },
     {
-      "level": "yellow",
-      "indicator": "急変異常値フラグ",
-      "message": "DCOILWTICO: 85→70pt (-15pt) 要確認"
-    },
-    {
       "level": "red",
-      "indicator": "USD/JPY ¥162.880",
+      "indicator": "USD/JPY ¥162.750",
       "message": "BOJ介入リスク域。ドル建て明示検討。"
     },
     {
       "level": "yellow",
-      "indicator": "VIX恐怖指数 18.71",
+      "indicator": "VIX恐怖指数 17.69",
       "message": "通常範囲内。市場安定・購買行動平常通り。"
     },
     {
       "level": "yellow",
-      "indicator": "S&P500 7,238（前営業日比-93pt）",
+      "indicator": "S&P500 7,266（前営業日比-66pt）",
       "message": "良好水準。本国資産効果継続。"
     },
     {
       "level": "yellow",
-      "indicator": "WTI原油 $81.16",
+      "indicator": "WTI原油 $80.64",
       "message": "やや高め。生活費上昇分を価格説明に活用。"
     },
     {
